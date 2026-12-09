@@ -1,0 +1,5 @@
+:HL["/opt-market/_next/static/chunks/1wv3wvgj0zqz3.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"id","t":"d","k":"12","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
+0:{"b":"C2CNNJYmnrf-xXNeD-a0i","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
