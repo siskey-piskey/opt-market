@@ -4,14 +4,26 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 
 const CART_KEY = "opt-market-cart";
+const ORDERS_KEY = "opt-orders";
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+function nextOrderNumber(orders) {
+  const max = orders.reduce((m, o) => {
+    const num = parseInt(String((o && o.number) || "").replace(/\D/g, ""), 10);
+    return Number.isFinite(num) && num > m ? num : m;
+  }, 0);
+  return "ZV-" + String(max + 1).padStart(4, "0");
+}
+
 export default function CartClient() {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ name: "", phone: "", city: "", comment: "" });
+  const [errors, setErrors] = useState({});
+  const [orderNumber, setOrderNumber] = useState(null);
 
   useEffect(() => {
     let cart = [];
@@ -36,12 +48,64 @@ export default function CartClient() {
       .map((i) => (i.id === id ? { ...i, qty: Number(i.qty || 0) + delta } : i))
       .filter((i) => Number(i.qty) > 0);
     persist(next);
-    setSent(false);
   }
 
   function clearCart() {
     persist([]);
-    setSent(false);
+    setShowForm(false);
+  }
+
+  function setField(name, value) {
+    setForm((f) => ({ ...f, [name]: value }));
+    setErrors((e) => ({ ...e, [name]: undefined }));
+  }
+
+  function validate() {
+    const errs = {};
+    if (!form.name.trim()) errs.name = "Укажите имя";
+    const digits = form.phone.replace(/\D/g, "");
+    if (!form.phone.trim()) errs.phone = "Укажите телефон";
+    else if (digits.length < 10) errs.phone = "Телефон — не менее 10 цифр";
+    return errs;
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    const errs = validate();
+    if (Object.keys(errs).length) {
+      setErrors(errs);
+      return;
+    }
+
+    let orders = [];
+    try {
+      const raw = localStorage.getItem(ORDERS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      orders = Array.isArray(parsed) ? parsed : [];
+    } catch {
+      orders = [];
+    }
+
+    const number = nextOrderNumber(orders);
+    const order = {
+      number,
+      date: new Date().toISOString(),
+      items,
+      total,
+      contact: {
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        city: form.city.trim(),
+        comment: form.comment.trim(),
+      },
+    };
+
+    localStorage.setItem(ORDERS_KEY, JSON.stringify([...orders, order]));
+    persist([]);
+    setForm({ name: "", phone: "", city: "", comment: "" });
+    setErrors({});
+    setShowForm(false);
+    setOrderNumber(number);
   }
 
   const total = items.reduce((sum, i) => sum + Number(i.price) * Number(i.qty), 0);
@@ -51,6 +115,18 @@ export default function CartClient() {
       <div>
         <h1>Корзина</h1>
         <p>Загрузка...</p>
+      </div>
+    );
+  }
+
+  if (orderNumber) {
+    return (
+      <div>
+        <h1>Заявка</h1>
+        <div className="stub">
+          <p>Заявка №{orderNumber} отправлена, мы свяжемся с вами</p>
+          <Link className="btn" href="/catalog">Вернуться в каталог</Link>
+        </div>
       </div>
     );
   }
@@ -66,6 +142,9 @@ export default function CartClient() {
       </div>
     );
   }
+
+  const fieldStyle = { display: "block", width: "100%", padding: "6px 8px", marginTop: 4 };
+  const errStyle = { color: "#c62828", fontSize: 13 };
 
   return (
     <div>
@@ -137,20 +216,80 @@ export default function CartClient() {
         <div className="price" style={{ fontSize: 22 }}>
           Итого: {fmt(total)} ₽
         </div>
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-          <button className="btn" style={{ marginTop: 0 }} onClick={() => setSent(true)}>
-            Оформить заявку
-          </button>
-          <button className="btn-outline" style={{ marginTop: 0 }} onClick={clearCart}>
-            Очистить корзину
-          </button>
-        </div>
+        {!showForm && (
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <button className="btn" style={{ marginTop: 0 }} onClick={() => setShowForm(true)}>
+              Оформить заявку
+            </button>
+            <button className="btn-outline" style={{ marginTop: 0 }} onClick={clearCart}>
+              Очистить корзину
+            </button>
+          </div>
+        )}
       </div>
 
-      {sent && (
-        <div className="stub" style={{ marginTop: 16 }}>
-          <p>Заявка отправлена, мы свяжемся с вами</p>
-        </div>
+      {showForm && (
+        <form className="card" style={{ marginTop: 16 }} onSubmit={submit}>
+          <h3>Оформление заявки</h3>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
+            <label>
+              Имя *
+              <input
+                style={fieldStyle}
+                value={form.name}
+                onChange={(e) => setField("name", e.target.value)}
+              />
+              {errors.name && <span style={errStyle}>{errors.name}</span>}
+            </label>
+
+            <label>
+              Телефон *
+              <input
+                style={fieldStyle}
+                value={form.phone}
+                onChange={(e) => setField("phone", e.target.value)}
+                placeholder="+7 900 000-00-00"
+              />
+              {errors.phone && <span style={errStyle}>{errors.phone}</span>}
+            </label>
+
+            <label>
+              Город доставки
+              <input
+                style={fieldStyle}
+                value={form.city}
+                onChange={(e) => setField("city", e.target.value)}
+              />
+            </label>
+
+            <label>
+              Комментарий
+              <textarea
+                style={{ ...fieldStyle, minHeight: 80 }}
+                value={form.comment}
+                onChange={(e) => setField("comment", e.target.value)}
+              />
+            </label>
+          </div>
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+            <button type="submit" className="btn" style={{ marginTop: 16 }}>
+              Отправить заявку
+            </button>
+            <button
+              type="button"
+              className="btn-outline"
+              style={{ marginTop: 16 }}
+              onClick={() => {
+                setShowForm(false);
+                setErrors({});
+              }}
+            >
+              Отмена
+            </button>
+          </div>
+        </form>
       )}
 
       <Link className="btn-outline" href="/catalog">← Назад в каталог</Link>

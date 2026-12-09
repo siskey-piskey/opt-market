@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath: "/opt-market",
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;

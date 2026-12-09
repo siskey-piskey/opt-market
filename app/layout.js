@@ -17,7 +17,7 @@ export default function RootLayout({ children }) {
               <Link href="/">Главная</Link>
               <Link href="/catalog">Каталог</Link>
               <Link href="/cart">Корзина</Link>
-              <Link href="/order">Заявка</Link>
+              <Link href="/cart">Заявка</Link>
               <Link href="/develop">В разработке</Link>
             </nav>
           </div>
