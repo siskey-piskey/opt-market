@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "ОПТ-МАРКЕТ — оптовые поставки",
-  description: "Оптовый магазин строительных материалов и хозтоваров",
+  description: "Оптовый магазин хозтоваров",
 };
 
 export default function RootLayout({ children }) {
@@ -25,7 +25,7 @@ export default function RootLayout({ children }) {
         <main className="container">{children}</main>
         <footer className="site-footer">
           <div className="container">
-            ОПТ-МАРКЕТ © 2026. Оптовые поставки строительных материалов и хозтоваров.
+            ОПТ-МАРКЕТ © 2026. Оптовые поставки хозтоваров.
           </div>
         </footer>
       </body>
