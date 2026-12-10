@@ -38,6 +38,11 @@ h2 { font-size: 20px; margin: 24px 0 12px; color: #16324f; }
 .card .cat { font-size: 12px; color: #7a8aa0; text-transform: uppercase; letter-spacing: .5px; }
 .card .price { font-size: 18px; font-weight: 700; margin-top: 10px; color: #16324f; }
 .card .min { font-size: 13px; color: #7a8aa0; margin-top: 2px; }
+.card img {
+  display: block; width: calc(100% + 32px); height: 180px;
+  margin: -16px -16px 12px -16px; object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
 table.product-info { border-collapse: collapse; margin-top: 16px; }
 table.product-info td { border: 1px solid #e3e8ef; padding: 8px 14px; background: #fff; }
 .stub {

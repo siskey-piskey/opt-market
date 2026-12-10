@@ -13,6 +13,7 @@ export default function HomePage() {
       <div className="cards">
         {products.slice(0, 4).map((p) => (
           <div className="card" key={p.id}>
+            <img src={p.photo} alt={p.name} />
             <div className="cat">{p.category}</div>
             <h3>{p.name}</h3>
             <div className="price">{p.price} ₽</div>
