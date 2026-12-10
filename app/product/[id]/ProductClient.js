@@ -101,6 +101,7 @@ export default function ProductClient({ product }) {
           <div className="price" style={{ fontSize: 28 }}>
             {fmt(p.price)} ₽ <span style={{ fontSize: 14, color: "#666" }}>за шт.</span>
           </div>
+          <div className="price-note">опт — по запросу</div>
           <div className="min">при мин. партии {p.minBatch} шт. — {fmt(batchTotal)} ₽ за весь заказ</div>
 
           <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 16 }}>

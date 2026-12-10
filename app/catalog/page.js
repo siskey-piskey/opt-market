@@ -1,8 +1,5 @@
-import Link from "next/link";
-import { products, photoSrc } from "@/data/catalog";
-
-const fmt = (n) =>
-  Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+import { products, PLACEHOLDER } from "@/data/catalog";
+import ProductCard from "../ProductCard";
 
 export default function CatalogPage() {
   return (
@@ -11,23 +8,7 @@ export default function CatalogPage() {
       <p>Все позиции в наличии. Цены указаны за единицу товара.</p>
       <div className="cards">
         {products.map((p) => (
-          <div className="card" key={p.id}>
-            <img
-              src={photoSrc(p)}
-              alt={p.name}
-              width={200}
-              height={200}
-              loading="lazy"
-              style={{ objectFit: "cover", borderRadius: 8, width: "100%", maxWidth: 220 }}
-            />
-            <div className="cat">{p.category}</div>
-            <h3>{p.name}</h3>
-            <div className="price">{fmt(p.price)} ₽</div>
-            <div className="min">
-              мин. партия: {p.minBatch} · за партию: {fmt(p.price * p.minBatch)} ₽
-            </div>
-            <Link className="btn-outline" href={`/product/${p.id}`}>Подробнее</Link>
-          </div>
+          <ProductCard key={p.id} product={p} placeholder={PLACEHOLDER} />
         ))}
       </div>
     </div>

@@ -219,7 +219,7 @@ export default function CartClient() {
         {!showForm && (
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <button className="btn" style={{ marginTop: 0 }} onClick={() => setShowForm(true)}>
-              Оформить заявку
+              Запросить счёт
             </button>
             <button className="btn-outline" style={{ marginTop: 0 }} onClick={clearCart}>
               Очистить корзину
@@ -230,7 +230,7 @@ export default function CartClient() {
 
       {showForm && (
         <form className="card" style={{ marginTop: 16 }} onSubmit={submit}>
-          <h3>Оформление заявки</h3>
+          <h3>Запрос счёта</h3>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
             <label>
@@ -275,7 +275,7 @@ export default function CartClient() {
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <button type="submit" className="btn" style={{ marginTop: 16 }}>
-              Отправить заявку
+              Запросить счёт
             </button>
             <button
               type="button"
