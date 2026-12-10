@@ -45,3 +45,10 @@ table.product-info td { border: 1px solid #e3e8ef; padding: 8px 14px; background
   border-radius: 8px; padding: 40px; text-align: center; margin-top: 16px;
 }
 .site-footer { background: #16324f; color: #b8c6d6; padding: 20px 0; font-size: 14px; }
+@media (max-width: 640px) {
+  .header-inner { flex-direction: column; height: auto; padding: 10px 0; gap: 6px; }
+  .logo { font-size: 20px; white-space: nowrap; }
+  .nav { flex-wrap: wrap; justify-content: center; gap: 6px 14px; }
+  .nav a { font-size: 14px; }
+  main { padding-top: 20px; }
+}
