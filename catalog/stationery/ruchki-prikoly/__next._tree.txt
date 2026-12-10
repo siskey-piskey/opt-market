@@ -1,0 +1,7 @@
+:HL["/opt-market/_next/static/chunks/3_pbs5bgz402o.css","style"]
+:HL["/opt-market/img/logo.jpg","image"]
+4:[["children",{"s":"__PAGE__","h":160}]]
+3:[["children",{"s":{"n":"sub","t":"d","k":"ruchki-prikoly","s":[]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":{"n":"group","t":"d","k":"stationery","s":[]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"catalog","h":64,"c":"$Q2"}]]
+0:{"b":"ATX07icZzmqYg7NWIePpT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

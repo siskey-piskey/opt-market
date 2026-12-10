@@ -1,0 +1,5 @@
+:HL["/opt-market/_next/static/chunks/3_pbs5bgz402o.css","style"]
+:HL["/opt-market/img/logo.jpg","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"search","h":64,"c":"$Q2"}]]
+0:{"b":"ATX07icZzmqYg7NWIePpT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

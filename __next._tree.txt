@@ -1,7 +1,4 @@
-:HL["/opt-market/_next/static/chunks/2w3aa_tdv988j.css","style"]
-:HL["https://goods-photos.static1-sima-land.com/items/6374310/0/140.jpg?v=1772174418","image"]
-:HL["https://goods-photos.static1-sima-land.com/items/6374304/0/140.jpg?v=1772174415","image"]
-:HL["https://goods-photos.static1-sima-land.com/items/6374298/0/140.jpg?v=1772174527","image"]
-:HL["https://goods-photos.static1-sima-land.com/items/6374313/0/140.jpg?v=1772174409","image"]
-1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"TZqUFkDJ3ct0uaJscQg2p","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+:HL["/opt-market/_next/static/chunks/3_pbs5bgz402o.css","style"]
+:HL["/opt-market/img/logo.jpg","image"]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"ATX07icZzmqYg7NWIePpT","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
