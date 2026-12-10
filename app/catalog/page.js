@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/data/products";
+import { products, photoSrc } from "@/data/catalog";
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -12,16 +12,14 @@ export default function CatalogPage() {
       <div className="cards">
         {products.map((p) => (
           <div className="card" key={p.id}>
-            {p.photo && (
-              <img
-                src={p.photo}
-                alt={p.name}
-                width={200}
-                height={200}
-                loading="lazy"
-                style={{ objectFit: "cover", borderRadius: 8, width: "100%", maxWidth: 220 }}
-              />
-            )}
+            <img
+              src={photoSrc(p)}
+              alt={p.name}
+              width={200}
+              height={200}
+              loading="lazy"
+              style={{ objectFit: "cover", borderRadius: 8, width: "100%", maxWidth: 220 }}
+            />
             <div className="cat">{p.category}</div>
             <h3>{p.name}</h3>
             <div className="price">{fmt(p.price)} ₽</div>

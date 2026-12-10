@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { products } from "@/data/products";
+import { products, photoSrc } from "@/data/catalog";
 
 export default function HomePage() {
   return (
@@ -13,7 +13,7 @@ export default function HomePage() {
       <div className="cards">
         {products.slice(0, 4).map((p) => (
           <div className="card" key={p.id}>
-            <img src={p.photo} alt={p.name} />
+            <img src={photoSrc(p)} alt={p.name} />
             <div className="cat">{p.category}</div>
             <h3>{p.name}</h3>
             <div className="price">{p.price} ₽</div>

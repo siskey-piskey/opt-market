@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { products } from "@/data/products";
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function ProductClient({ id }) {
-  const p = products.find((x) => x.id === id);
+export default function ProductClient({ product }) {
+  const p = product;
 
   const [photoIdx, setPhotoIdx] = useState(0);
   const [qty, setQty] = useState(null);
@@ -17,7 +16,7 @@ export default function ProductClient({ id }) {
   useEffect(() => {
     if (p) setQty(p.minBatch);
     setAdded(false);
-  }, [id]);
+  }, [product]);
 
   if (!p) {
     return (

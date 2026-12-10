@@ -1,6 +1,6 @@
 ﻿import { Suspense } from "react";
 import ProductClient from "./ProductClient";
-import { products } from "@/data/products";
+import { products, getProduct } from "@/data/catalog";
 
 export function generateStaticParams() {
   return products.map((p) => ({ id: String(p.id) }));
@@ -8,7 +8,8 @@ export function generateStaticParams() {
 
 async function Resolved({ params }) {
   const resolved = await params;
-  return <ProductClient id={Number(resolved && resolved.id)} />;
+  const product = getProduct(resolved && resolved.id);
+  return <ProductClient product={product} />;
 }
 
 export default function ProductPage({ params }) {
