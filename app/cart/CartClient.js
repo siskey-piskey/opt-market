@@ -21,7 +21,7 @@ export default function CartClient() {
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: "", phone: "", city: "", comment: "" });
+  const [form, setForm] = useState({ name: "", phone: "", city: "", comment: "", agree: false });
   const [errors, setErrors] = useState({});
   const [orderNumber, setOrderNumber] = useState(null);
 
@@ -66,6 +66,7 @@ export default function CartClient() {
     const digits = form.phone.replace(/\D/g, "");
     if (!form.phone.trim()) errs.phone = "Укажите телефон";
     else if (digits.length < 10) errs.phone = "Телефон — не менее 10 цифр";
+    if (!form.agree) errs.agree = "Отметьте согласие на обработку данных";
     return errs;
   }
 
@@ -102,7 +103,7 @@ export default function CartClient() {
 
     localStorage.setItem(ORDERS_KEY, JSON.stringify([...orders, order]));
     persist([]);
-    setForm({ name: "", phone: "", city: "", comment: "" });
+    setForm({ name: "", phone: "", city: "", comment: "", agree: false });
     setErrors({});
     setShowForm(false);
     setOrderNumber(number);
@@ -144,7 +145,7 @@ export default function CartClient() {
   }
 
   const fieldStyle = { display: "block", width: "100%", padding: "6px 8px", marginTop: 4 };
-  const errStyle = { color: "#c62828", fontSize: 13 };
+  const errStyle = { color: "var(--danger)", fontSize: "var(--fs-caption)" };
 
   return (
     <div>
@@ -191,7 +192,7 @@ export default function CartClient() {
                 >
                   +
                 </button>
-                <span style={{ color: "#7a8aa0" }}>{unit}</span>
+                <span style={{ color: "var(--muted)" }}>{unit}</span>
               </div>
 
               <div className="price" style={{ minWidth: 120, textAlign: "right" }}>
@@ -213,7 +214,7 @@ export default function CartClient() {
           justifyContent: "space-between",
         }}
       >
-        <div className="price" style={{ fontSize: 22 }}>
+        <div className="price" style={{ fontSize: "var(--fs-price)" }}>
           Итого: {fmt(total)} ₽
         </div>
         {!showForm && (
@@ -272,6 +273,17 @@ export default function CartClient() {
               />
             </label>
           </div>
+
+          <label className="consent" style={{ display: "block", marginTop: 12 }}>
+            <input
+              type="checkbox"
+              checked={!!form.agree}
+              onChange={(e) => setField("agree", e.target.checked)}
+            />{" "}
+            Согласен на обработку персональных данных —{" "}
+            <Link href="/info/politika-konfidencialnosti">Политика конфиденциальности</Link>
+          </label>
+          {errors.agree && <span style={errStyle}>{errors.agree}</span>}
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
             <button type="submit" className="btn" style={{ marginTop: 16 }}>

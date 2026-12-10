@@ -1,16 +1,22 @@
+import Link from "next/link";
 import "./globals.css";
 import Header from "./Header";
+import CookieBanner from "./CookieBanner";
 import { groups, products, BASE_PATH } from "@/data/catalog";
 
 export const metadata = {
   title: "ОПТ-МАРКЕТ — оптовые поставки",
-  description: "Оптовый магазин хозтоваров",
+  description:
+    "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.",
 };
 
 const PHONE = "+7 (925) 176-63-34";
 const PHONE_HREF = "tel:+79251766334";
 const MAX_LINK = "https://max.ru/u/f9LHodD0cOLaFFR7cGYvM0K2dA0pvaYF_7VTjhOlcws_hKCcPMqlh02MMuA";
 const HOURS = "Пн–Пт, 9:00–18:00";
+const EMAIL = "finarte@yandex.ru";
+const INN = "110380889978";
+const ADDRESS = "г. Москва";
 
 function buildNav() {
   const groupCount = {};
@@ -48,22 +54,60 @@ export default function RootLayout({ children }) {
           {children}
         </Header>
         <footer className="site-footer">
-          <div className="container footer-inner">
-            <div>
-              <div>ОПТ-МАРКЕТ © 2026. Оптовые поставки хозтоваров.</div>
-              <div>{HOURS}</div>
+          <div className="container footer-cols">
+            <div className="footer-col">
+              <div className="footer-col-title">Каталог</div>
+              <ul>
+                {groups.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/catalog/${g.slug}`}>{g.name}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="footer-contacts">
-              <a href={PHONE_HREF}>{PHONE}</a>
-              <a className="chat-link" href={MAX_LINK}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z" />
-                </svg>
+            <div className="footer-col">
+              <div className="footer-col-title">Покупателям</div>
+              <ul>
+                <li><Link href="/info/oplata">Оплата</Link></li>
+                <li><Link href="/info/dostavka">Доставка</Link></li>
+                <li><Link href="/info/vozvrat">Возврат и обмен</Link></li>
+              </ul>
+            </div>
+            <div className="footer-col">
+              <div className="footer-col-title">Информация</div>
+              <ul>
+                <li><Link href="/info/oferta">Оферта</Link></li>
+                <li><Link href="/info/politika-konfidencialnosti">Политика конфиденциальности</Link></li>
+                <li><Link href="/info/cookies">Cookies</Link></li>
+                <li><Link href="/info/sbor-dannyh">Сбор данных</Link></li>
+                <li><Link href="/info/prava-na-kontent">Права на контент</Link></li>
+              </ul>
+            </div>
+            <div className="footer-col">
+              <div className="footer-col-title">Контакты</div>
+              <ul>
+                <li><a href={PHONE_HREF}>{PHONE}</a></li>
+                <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+                <li>{ADDRESS}</li>
+                <li>{HOURS}</li>
+              </ul>
+              <a className="btn" href={MAX_LINK} target="_blank" rel="noopener noreferrer">
                 Написать в Max
               </a>
             </div>
           </div>
+          <div className="container footer-bottom">
+            <img className="footer-logo" src={`${BASE_PATH}/img/logo.jpg`} alt="ОПТ-МАРКЕТ" />
+            <span>© 2020–2027 ОПТ-МАРКЕТ. Оптовые поставки товаров. Все права защищены.</span>
+            <span>ИНН {INN}</span>
+            <span className="footer-bottom-links">
+              <Link href="/info/oferta">Оферта</Link>
+              <Link href="/info/politika-konfidencialnosti">Политика</Link>
+              <Link href="/info/kontakty">Контакты</Link>
+            </span>
+          </div>
         </footer>
+        <CookieBanner />
       </body>
     </html>
   );

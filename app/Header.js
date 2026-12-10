@@ -1,18 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
+import { subSlug } from "./catalog/slugs";
 
 const BASE_PATH = "/opt-market";
 
 const MENU = [
   { href: "/", label: "Главная" },
   { href: "/catalog", label: "Каталог" },
-  { href: "/catalog", label: "Спорт и туризм" },
   { href: "/cart", label: "Корзина" },
-  { href: "/cart", label: "Заявка" },
-  { href: "/develop", label: "В разработке" },
 ];
 
 function relativePath(path) {
@@ -20,24 +18,41 @@ function relativePath(path) {
   return p.startsWith(BASE_PATH) ? p.slice(BASE_PATH.length) || "/" : p;
 }
 
-function CategoryNav({ nav }) {
+function CategoryNav({ nav, current }) {
   return (
     <nav className="cat-nav">
-      {nav.map((g) => (
-        <details className="cat-group" key={g.slug}>
-          <summary>
-            <span>{g.name}</span>
-            <span className="count">{g.count}</span>
-          </summary>
-          <ul>
-            {g.subcategories.map((sc) => (
-              <li key={sc.id}>
-                <Link href="/catalog">{sc.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ))}
+      {nav.map((g) => {
+        const groupHref = `/catalog/${g.slug}`;
+        return (
+          <details
+            className="cat-group"
+            key={g.slug}
+            open={current.startsWith(`${groupHref}/`) || undefined}
+          >
+            <summary>
+              <Link
+                href={groupHref}
+                className={current === groupHref ? "is-active" : undefined}
+              >
+                {g.name}
+              </Link>
+              <span className="count">{g.count}</span>
+            </summary>
+            <ul>
+              {g.subcategories.map((sc) => {
+                const href = `${groupHref}/${subSlug(sc.name)}`;
+                return (
+                  <li key={sc.id}>
+                    <Link href={href} className={current === href ? "is-active" : undefined}>
+                      {sc.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
     </nav>
   );
 }
@@ -46,10 +61,18 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
   const path = usePathname() || "";
   const current = relativePath(path);
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const [q, setQ] = useState("");
+
+  function onSearch(e) {
+    e.preventDefault();
+    const v = q.trim();
+    if (v) router.push(`/search?q=${encodeURIComponent(v)}`);
+  }
 
   const isActive = (href) =>
     href === "/" ? current === "/" : current === href || current.startsWith(href + "/");
-  const showSidebar = current === "/" || current === "/catalog";
+  const showSidebar = current === "/" || current.startsWith("/catalog");
 
   return (
     <>
@@ -58,6 +81,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
           <Link href="/" className="logo" aria-label="ОПТ-МАРКЕТ">
             <img src={logoSrc} alt="ОПТ-МАРКЕТ" />
           </Link>
+          <span className="logo-tagline">Оптовые поставки товаров для дилеров</span>
 
           <nav className="nav">
             {MENU.map((m, i) => (
@@ -70,6 +94,23 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
               </Link>
             ))}
           </nav>
+
+          <form className="header-search" role="search" onSubmit={onSearch}>
+            <input
+              type="search"
+              name="q"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Поиск по каталогу"
+              aria-label="Поиск по каталогу"
+            />
+            <button type="submit" aria-label="Найти">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="16.5" y1="16.5" x2="21" y2="21" />
+              </svg>
+            </button>
+          </form>
 
           <div className="header-contacts">
             <a className="header-phone" href={phoneHref}>
@@ -101,8 +142,8 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
                   </Link>
                 ))}
               </div>
-              <CategoryNav nav={nav} />
-              <div className="mobile-links" style={{ borderBottom: "none", marginTop: 8 }}>
+              <CategoryNav nav={nav} current={current} />
+              <div className="mobile-links" style={{ borderBottom: "none", marginTop: "var(--space-2)" }}>
                 <a href={phoneHref}>{phone}</a>
                 <a href={maxLink} target="_blank" rel="noopener noreferrer">Написать в Max</a>
               </div>
@@ -115,7 +156,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
         {showSidebar && (
           <aside className="sidebar">
             <div className="sidebar-title">Категории</div>
-            <CategoryNav nav={nav} />
+            <CategoryNav nav={nav} current={current} />
           </aside>
         )}
         <main className="main">{children}</main>

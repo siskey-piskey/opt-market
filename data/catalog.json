@@ -113,7 +113,7 @@
       "subcategories": [
         {
           "id": 16,
-          "name": "Спорт и туризм"
+          "name": "Спорт"
         },
         {
           "id": 81,
@@ -892,8 +892,7 @@
       "balance": 26998,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -973,8 +972,7 @@
       "balance": 3239,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -1027,8 +1025,7 @@
       "balance": 13700,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -1056,8 +1053,7 @@
       "balance": 16350,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -1117,7 +1113,7 @@
       "id": 7276571,
       "simaId": 7276571,
       "name": "Топпер в торт «6», цвет серебро",
-      "category": "Посуда",
+      "category": "Оформление и организация праздника",
       "price": 2.3,
       "wholesalePrice": 1.7,
       "minBatch": 10,
@@ -1135,7 +1131,6 @@
       "balance": 676,
       "supplier": "sup-1",
       "groups": [
-        "home",
         "gifts"
       ]
     },
@@ -1143,7 +1138,7 @@
       "id": 7276573,
       "simaId": 7276573,
       "name": "Топпер в торт «7», цвет серебро",
-      "category": "Посуда",
+      "category": "Оформление и организация праздника",
       "price": 2.3,
       "wholesalePrice": 1.7,
       "minBatch": 10,
@@ -1161,7 +1156,6 @@
       "balance": 709,
       "supplier": "sup-1",
       "groups": [
-        "home",
         "gifts"
       ]
     },
@@ -1169,7 +1163,7 @@
       "id": 7276565,
       "simaId": 7276565,
       "name": "Топпер в торт «3», цвет серебро",
-      "category": "Посуда",
+      "category": "Оформление и организация праздника",
       "price": 2.3,
       "wholesalePrice": 1.7,
       "minBatch": 10,
@@ -1187,7 +1181,6 @@
       "balance": 532,
       "supplier": "sup-1",
       "groups": [
-        "home",
         "gifts"
       ]
     },
@@ -1214,8 +1207,7 @@
       "balance": 238,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -1274,8 +1266,7 @@
       "balance": 8000,
       "supplier": "sup-1",
       "groups": [
-        "home",
-        "sport"
+        "home"
       ]
     },
     {
@@ -3152,7 +3143,7 @@
       "id": 6235533,
       "simaId": 6235533,
       "name": "Расчёска массажная DOGS, складная, с зеркалом, d=6.5 см, МИКС",
-      "category": "Зеркала",
+      "category": "Уход за волосами",
       "price": 85,
       "wholesalePrice": 65,
       "minBatch": 2,
@@ -3174,7 +3165,7 @@
       "balance": 287,
       "supplier": "sup-1",
       "groups": [
-        "home"
+        "women"
       ]
     },
     {
@@ -8010,7 +8001,7 @@
       "id": 5582233,
       "simaId": 5582233,
       "name": "Зажим для волос, 4 шт., 1.8×6 (±1) см, МИКС",
-      "category": "Уход за волосами",
+      "category": "Невидимки, зажимы и шпильки",
       "price": 39,
       "wholesalePrice": 29,
       "minBatch": 4,
@@ -8039,7 +8030,7 @@
       "id": 8296390,
       "simaId": 8296390,
       "name": "Зажимы-шпильки «Фиона» для волос 3 шт., 7×2 см, прозрачные",
-      "category": "Уход за волосами",
+      "category": "Невидимки, зажимы и шпильки",
       "price": 39,
       "wholesalePrice": 29,
       "minBatch": 4,
@@ -8598,7 +8589,7 @@
       "id": 7552991,
       "simaId": 7552991,
       "name": "Мешочек подарочный новогодний органза «Танец снежинок», тиснение, органза, 10×12 см ± 1.5 см",
-      "category": "Бижутерия",
+      "category": "Подарочная упаковка",
       "price": 4.6,
       "wholesalePrice": 3.5,
       "minBatch": 5,
@@ -8620,7 +8611,7 @@
       "balance": 1644,
       "supplier": "sup-1",
       "groups": [
-        "women"
+        "gifts"
       ]
     },
     {
@@ -8652,7 +8643,7 @@
       "id": 7553001,
       "simaId": 7553001,
       "name": "Мешочек подарочный новогодний органза «Золотые мгновения», 10×12 см ± 1.5 см",
-      "category": "Бижутерия",
+      "category": "Подарочная упаковка",
       "price": 6.5,
       "wholesalePrice": 4.9,
       "minBatch": 5,
@@ -8674,14 +8665,14 @@
       "balance": 1659,
       "supplier": "sup-1",
       "groups": [
-        "women"
+        "gifts"
       ]
     },
     {
       "id": 7553002,
       "simaId": 7553002,
       "name": "Мешочек подарочный новогодний органза «Звёздочки», 10×12 см ± 1.5 см",
-      "category": "Бижутерия",
+      "category": "Подарочная упаковка",
       "price": 6.5,
       "wholesalePrice": 4.9,
       "minBatch": 5,
@@ -8703,14 +8694,14 @@
       "balance": 3285,
       "supplier": "sup-1",
       "groups": [
-        "women"
+        "gifts"
       ]
     },
     {
       "id": 7552992,
       "simaId": 7552992,
       "name": "Мешочек подарочный органза «Нежность в Новом Году», голография, органза, 10×12 см ± 1.5 см",
-      "category": "Бижутерия",
+      "category": "Подарочная упаковка",
       "price": 9.2,
       "wholesalePrice": 7,
       "minBatch": 5,
@@ -8732,7 +8723,7 @@
       "balance": 1714,
       "supplier": "sup-1",
       "groups": [
-        "women"
+        "gifts"
       ]
     },
     {
@@ -9063,7 +9054,7 @@
       "id": 7553000,
       "simaId": 7553000,
       "name": "Мешочек подарочный новогодний органза «Снежная история», 10×12 см ± 1.5 см",
-      "category": "Бижутерия",
+      "category": "Подарочная упаковка",
       "price": 14.5,
       "wholesalePrice": 11,
       "minBatch": 5,
@@ -9085,7 +9076,7 @@
       "balance": 674,
       "supplier": "sup-1",
       "groups": [
-        "women"
+        "gifts"
       ]
     },
     {
@@ -9857,7 +9848,7 @@
       "id": 7519517,
       "simaId": 7519517,
       "name": "Крышка на стакан кофе, одноразовая, с питейником, пластик, d=8 см, чёрная",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 3.54,
       "wholesalePrice": 2.72,
       "minBatch": 1000,
@@ -9883,7 +9874,7 @@
       "id": 7233221,
       "simaId": 7233221,
       "name": "Стакан бумажный одноразовый «Белый» 100 мл",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 4.2,
       "wholesalePrice": 3.2,
       "minBatch": 50,
@@ -9907,7 +9898,7 @@
       "id": 7519519,
       "simaId": 7519519,
       "name": "Крышка на стакан кофе, одноразовая, с клапаном, пластик, d=9 см, чёрная",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 4.65,
       "wholesalePrice": 3.58,
       "minBatch": 1000,
@@ -9937,7 +9928,7 @@
       "id": 3397842,
       "simaId": 3397842,
       "name": "Вилка одноразовая «Премиум. Фуршет», пластик, 18 см, прозрачная",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 4.8,
       "wholesalePrice": 3.69,
       "minBatch": 50,
@@ -9966,7 +9957,7 @@
       "id": 3141577,
       "simaId": 3141577,
       "name": "Ложка одноразовая «Фуршет», 18 см, пластик, прозрачная",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 4.92,
       "wholesalePrice": 3.77,
       "minBatch": 1,
@@ -9995,7 +9986,7 @@
       "id": 6054100,
       "simaId": 6054100,
       "name": "Контейнер одноразовый «Южуралпак», пластик, 250 мл, 11.5×9×5.5 см, прозрачный",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 5.1,
       "wholesalePrice": 3.85,
       "minBatch": 1000,
@@ -10024,7 +10015,7 @@
       "id": 4520536,
       "simaId": 4520536,
       "name": "Тарелка одноразовая, d=20.5 см, пластик, белая",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 5.9,
       "wholesalePrice": 4.52,
       "minBatch": 100,
@@ -10057,7 +10048,7 @@
       "id": 8145103,
       "simaId": 8145103,
       "name": "Игла для насоса, 37×5 мм, сталь, инструкция для футбольных мячей в комплекте",
-      "category": "Спорт и туризм",
+      "category": "Спорт",
       "price": 6,
       "wholesalePrice": 4,
       "minBatch": 10,
@@ -10087,7 +10078,7 @@
       "id": 8145102,
       "simaId": 8145102,
       "name": "Игла для насоса, 37×5 мм, сталь, инструкция для волейбольных мячей в комплекте",
-      "category": "Спорт и туризм",
+      "category": "Спорт",
       "price": 6,
       "wholesalePrice": 4,
       "minBatch": 10,
@@ -10117,7 +10108,7 @@
       "id": 2922272,
       "simaId": 2922272,
       "name": "Крышка для контейнера одноразовая «Юпласт», пластик, 13.8×10.2 см, прозрачная",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 6.2,
       "wholesalePrice": 4.75,
       "minBatch": 200,
@@ -10146,7 +10137,7 @@
       "id": 7234294,
       "simaId": 7234294,
       "name": "Контейнер одноразовый «Южуралпак», КР-12, пластик, 350 мл, 11.5×9×7.2 см, прозрачный",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 6.3,
       "wholesalePrice": 4.83,
       "minBatch": 1000,
@@ -10176,7 +10167,7 @@
       "id": 8216873,
       "simaId": 8216873,
       "name": "Стакан бумажный однослойный «Крафт», 250 мл, диаметр 8 см",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 6.5,
       "wholesalePrice": 4.9,
       "minBatch": 1,
@@ -10203,7 +10194,7 @@
       "id": 2922238,
       "simaId": 2922238,
       "name": "Контейнер одноразовый «Юпласт», пластик, 200 мл, 10.8×8.2×3.8 см, прозрачный",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 6.5,
       "wholesalePrice": 5,
       "minBatch": 1000,
@@ -10232,7 +10223,7 @@
       "id": 3905980,
       "simaId": 3905980,
       "name": "Тарелка глубокая суповая, одноразовая, 600 мл, пластик, белая",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.1,
       "wholesalePrice": 5.4,
       "minBatch": 50,
@@ -10258,7 +10249,7 @@
       "id": 3905979,
       "simaId": 3905979,
       "name": "Тарелка глубокая суповая, одноразовая, 500 мл, пластик, белая",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.2,
       "wholesalePrice": 5.5,
       "minBatch": 100,
@@ -10285,7 +10276,7 @@
       "id": 2922244,
       "simaId": 2922244,
       "name": "Контейнер одноразовый «Юпласт», пластик, 500 мл, 10.8×8.2×10.6 см, прозрачный",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.3,
       "wholesalePrice": 5.6,
       "minBatch": 1000,
@@ -10314,7 +10305,7 @@
       "id": 7188866,
       "simaId": 7188866,
       "name": "Стакан одноразовый бумажный «Крафт» 350 мл, диаметр 90 мм",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.5,
       "wholesalePrice": 5.7,
       "minBatch": 50,
@@ -10344,7 +10335,7 @@
       "id": 8166205,
       "simaId": 8166205,
       "name": "Стакан одноразовый бумажный «Розовый», 250 мл",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.9,
       "wholesalePrice": 5.9,
       "minBatch": 10,
@@ -10369,7 +10360,7 @@
       "id": 7445030,
       "simaId": 7445030,
       "name": "Контейнер одноразовый «Южуралпак», пластик, 500 мл, 11.2×8.6×10.5 см, прозрачный",
-      "category": "Спорт и туризм",
+      "category": "Туризм",
       "price": 7.9,
       "wholesalePrice": 6,
       "minBatch": 1000,
@@ -11349,7 +11340,7 @@
       "id": 7683108,
       "simaId": 7683108,
       "name": "Формочки для лепки «Здравствуй, малыш!» 5.4×25×0.7 см",
-      "category": "Канцтовары",
+      "category": "Игрушки",
       "price": 2,
       "wholesalePrice": 2,
       "minBatch": 1,
@@ -11366,7 +11357,7 @@
       "balance": 91,
       "supplier": "sup-1",
       "groups": [
-        "stationery"
+        "kids"
       ]
     },
     {
@@ -11623,7 +11614,7 @@
       "id": 1777465,
       "simaId": 1777465,
       "name": "Подвес для картин, фоторамок, металл, 2.5×1.5 см",
-      "category": "Канцтовары",
+      "category": "Фоторамки и фотоальбомы",
       "price": 2.73,
       "wholesalePrice": 1.83,
       "minBatch": 60,
@@ -11642,7 +11633,6 @@
       "balance": 17820,
       "supplier": "sup-1",
       "groups": [
-        "stationery",
         "gifts"
       ]
     },
@@ -11949,7 +11939,7 @@
       "id": 469781,
       "simaId": 469781,
       "name": "Ручка-прикол «Спички», синий стержень, шариковая",
-      "category": "Ручки",
+      "category": "Ручки-приколы",
       "price": 10.2,
       "wholesalePrice": 7.1,
       "minBatch": 20,
@@ -12010,7 +12000,7 @@
       "id": 1200874,
       "simaId": 1200874,
       "name": "Стержень гелевый Calligrata, красные чернила, 128 мм, диаметр пишущего узла 0.5 мм (игольчатый)",
-      "category": "Ручки",
+      "category": "Стержни",
       "price": 3.63,
       "wholesalePrice": 2.5,
       "minBatch": 100,
@@ -18218,7 +18208,6 @@
       "supplier": "sup-1",
       "groups": [
         "stationery",
-        "kids",
         "gifts"
       ]
     },
@@ -18606,7 +18595,6 @@
       "supplier": "sup-1",
       "groups": [
         "stationery",
-        "kids",
         "gifts"
       ]
     },
@@ -18632,7 +18620,6 @@
       "supplier": "sup-1",
       "groups": [
         "stationery",
-        "kids",
         "gifts"
       ]
     },
@@ -18693,7 +18680,6 @@
       "supplier": "sup-1",
       "groups": [
         "stationery",
-        "kids",
         "gifts"
       ]
     },
@@ -18788,7 +18774,6 @@
       "supplier": "sup-1",
       "groups": [
         "stationery",
-        "kids",
         "gifts"
       ]
     },
@@ -18821,7 +18806,7 @@
       "id": 7404964,
       "simaId": 7404964,
       "name": "Рюкзак для гольф обуви PGM, 45×30×17 см",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 4699,
       "wholesalePrice": 3590,
       "minBatch": 1,
@@ -18846,7 +18831,7 @@
       "balance": 2,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
@@ -18937,7 +18922,7 @@
       "id": 6739091,
       "simaId": 6739091,
       "name": "Корректор положения ног для гольфа PGM",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 551,
       "wholesalePrice": 424,
       "minBatch": 1,
@@ -18956,14 +18941,14 @@
       "balance": 5,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
       "id": 6739111,
       "simaId": 6739111,
       "name": "Корректор положения рук и осанки для гольфа PGM, 22×36×9 см",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 637,
       "wholesalePrice": 490,
       "minBatch": 1,
@@ -18984,7 +18969,7 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
@@ -19104,7 +19089,7 @@
       "id": 6739094,
       "simaId": 6739094,
       "name": "Сумка для гольфа PGM, детская, для 13 клюшек, 3 отверстия 24×18 см, нейлон, зеленый",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 4490,
       "wholesalePrice": 3410,
       "minBatch": 1,
@@ -19120,14 +19105,14 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
       "id": 6739092,
       "simaId": 6739092,
       "name": "Сумка для гольфа PGM VICTOR, для клюшек, нейлон, чёрная",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 5299,
       "wholesalePrice": 4009,
       "minBatch": 1,
@@ -19145,14 +19130,14 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
       "id": 6739104,
       "simaId": 6739104,
       "name": "Сумка для гольфа PGM, для клюшек, полиуретан, 28×25×125 см",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 5880,
       "wholesalePrice": 4490,
       "minBatch": 1,
@@ -19170,7 +19155,7 @@
       "balance": 5,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
@@ -19210,7 +19195,7 @@
       "id": 6739096,
       "simaId": 6739096,
       "name": "Сумка для гольфа PGM, для 13-14 клюшек, полиуретан, 136×26×46 см",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 6999,
       "wholesalePrice": 5390,
       "minBatch": 1,
@@ -19228,14 +19213,14 @@
       "balance": 2,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
       "id": 6739120,
       "simaId": 6739120,
       "name": "Мини-гольф PGM, 2.5 м",
-      "category": "Игры",
+      "category": "Спорт",
       "price": 8176,
       "wholesalePrice": 6290,
       "minBatch": 1,
@@ -19263,7 +19248,7 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "sport"
       ]
     },
     {
@@ -19570,7 +19555,7 @@
       "id": 4140604,
       "simaId": 4140604,
       "name": "Рассеиватель к лейке, для носика d=16 мм, МИКС, Greengo",
-      "category": "Игрушки",
+      "category": "Хозтовары",
       "price": 22.8,
       "wholesalePrice": 17.4,
       "minBatch": 10,
@@ -19589,7 +19574,7 @@
       "balance": 190,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "home"
       ]
     },
     {
@@ -23936,7 +23921,7 @@
       "id": 455808,
       "simaId": 455808,
       "name": "Подставка для тарелок d=7-10 см Jaliyah, пластик, прозрачная, 7.5 см",
-      "category": "Интерьерные сувениры",
+      "category": "Посуда",
       "price": 10.4,
       "wholesalePrice": 7.7,
       "minBatch": 20,
@@ -23953,7 +23938,7 @@
       "balance": 3680,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
@@ -23985,7 +23970,7 @@
       "id": 270154,
       "simaId": 270154,
       "name": "Подставка для тарелок декоративных d=10-13 см пластик, чёрная, пластик, 10 см",
-      "category": "Интерьерные сувениры",
+      "category": "Посуда",
       "price": 18.8,
       "wholesalePrice": 13.9,
       "minBatch": 10,
@@ -24003,14 +23988,14 @@
       "balance": 1680,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
       "id": 270153,
       "simaId": 270153,
       "name": "Подставка для тарелок декоративных d=13-16 см Felicia, чёрная, пластик, 12.5 см",
-      "category": "Интерьерные сувениры",
+      "category": "Посуда",
       "price": 22,
       "wholesalePrice": 16.7,
       "minBatch": 10,
@@ -24027,14 +24012,14 @@
       "balance": 919,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
       "id": 274974,
       "simaId": 274974,
       "name": "Подставка для тарелок d=13-16 см Cecilia, пластик, прозрачная, 12 см",
-      "category": "Интерьерные сувениры",
+      "category": "Посуда",
       "price": 25.5,
       "wholesalePrice": 18.9,
       "minBatch": 10,
@@ -24051,7 +24036,7 @@
       "balance": 307,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
@@ -24110,7 +24095,7 @@
       "id": 642314,
       "simaId": 642314,
       "name": "Подставка для тарелок, чёрная, 15×10 см",
-      "category": "Интерьерные сувениры",
+      "category": "Посуда",
       "price": 27.7,
       "wholesalePrice": 21,
       "minBatch": 10,
@@ -24129,7 +24114,7 @@
       "balance": 1715,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
@@ -24831,7 +24816,7 @@
       "id": 7680138,
       "simaId": 7680138,
       "name": "Подарочная коробка складная, крышка - дно, «Россия», софт тач, 21×15×7 см",
-      "category": "Сувениры с символикой стран и городов",
+      "category": "Подарочная упаковка",
       "price": 126,
       "wholesalePrice": 97,
       "minBatch": 1,
@@ -25309,7 +25294,7 @@
       "id": 4143951,
       "simaId": 4143951,
       "name": "Подставка для тарелок 20 см, d=20-23 см, прозрачная",
-      "category": "Фоторамки и фотоальбомы",
+      "category": "Посуда",
       "price": 55,
       "wholesalePrice": 40.7,
       "minBatch": 5,
@@ -25327,14 +25312,14 @@
       "balance": 326,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
       "id": 4143952,
       "simaId": 4143952,
       "name": "Подставка для тарелок 22.5 см, d=23-25 см, прозрачная",
-      "category": "Фоторамки и фотоальбомы",
+      "category": "Посуда",
       "price": 69,
       "wholesalePrice": 52,
       "minBatch": 5,
@@ -25352,7 +25337,7 @@
       "balance": 670,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {
@@ -25550,7 +25535,7 @@
       "id": 4952856,
       "simaId": 4952856,
       "name": "Подставка для тарелок d=10-13 см «Узорная», металл, 10×7 см, чёрная",
-      "category": "Фоторамки и фотоальбомы",
+      "category": "Посуда",
       "price": 94,
       "wholesalePrice": 67,
       "minBatch": 5,
@@ -25568,7 +25553,7 @@
       "balance": 90,
       "supplier": "sup-1",
       "groups": [
-        "gifts"
+        "home"
       ]
     },
     {

@@ -84,7 +84,7 @@ export default function ProductClient({ product }) {
                     objectFit: "cover",
                     borderRadius: 6,
                     cursor: "pointer",
-                    border: i === photoIdx ? "2px solid #1f3a5f" : "2px solid transparent",
+                    border: i === photoIdx ? "2px solid var(--link)" : "2px solid transparent",
                   }}
                 />
               ))}
@@ -98,8 +98,8 @@ export default function ProductClient({ product }) {
           <h1 style={{ marginTop: 4 }}>{p.name}</h1>
           <p>{p.description}</p>
 
-          <div className="price" style={{ fontSize: 28 }}>
-            {fmt(p.price)} ₽ <span style={{ fontSize: 14, color: "#666" }}>за шт.</span>
+          <div className="price" style={{ fontSize: "var(--fs-price-xl)" }}>
+            {fmt(p.price)} ₽ <span style={{ fontSize: "var(--fs-caption)", color: "var(--muted)" }}>за шт.</span>
           </div>
           <div className="price-note">опт — по запросу</div>
           <div className="min">при мин. партии {p.minBatch} шт. — {fmt(batchTotal)} ₽ за весь заказ</div>
@@ -119,7 +119,7 @@ export default function ProductClient({ product }) {
 
           <div style={{ display: "flex", gap: 12, marginTop: 16, alignItems: "center" }}>
             <button className="btn" onClick={addToCart}>В корзину</button>
-            {added && <span style={{ color: "#2e7d32" }}>Добавлено! Партия — в корзине.</span>}
+            {added && <span style={{ color: "var(--success)" }}>Добавлено! Партия — в корзине.</span>}
           </div>
 
           {specs.length > 0 && (
@@ -127,7 +127,7 @@ export default function ProductClient({ product }) {
               <tbody>
                 {specs.map(([k, v]) => (
                   <tr key={k}>
-                    <td style={{ padding: "4px 16px 4px 0", color: "#666" }}>{k}</td>
+                    <td style={{ padding: "4px 16px 4px 0", color: "var(--muted)" }}>{k}</td>
                     <td style={{ padding: "4px 0" }}>{v}</td>
                   </tr>
                 ))}
