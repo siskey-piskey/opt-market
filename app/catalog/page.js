@@ -1,21 +1,12 @@
-import { groups } from "@/data/catalog";
-import { Sections, subSections } from "./sections";
+import { CatalogListing, catalogPages } from "./listing";
+
+export const metadata = {
+  title: "Каталог — ОПТ-МАРКЕТ",
+  description:
+    "Каталог ОПТ-МАРКЕТ: хозтовары и товары для дома, товары для женщин, спорт и туризм, канцелярия, детские товары и подарки оптом.",
+};
 
 export default function CatalogPage() {
-  return (
-    <div>
-      <h1>Каталог</h1>
-      <p>Все позиции в наличии. Цены указаны за единицу товара.</p>
-      {groups.map((g) => {
-        const sections = subSections(g);
-        if (!sections.length) return null;
-        return (
-          <section key={g.slug}>
-            <h2>{g.name}</h2>
-            <Sections sections={sections} />
-          </section>
-        );
-      })}
-    </div>
-  );
+  const pages = catalogPages();
+  return <CatalogListing pageNumber={1} pageCount={pages.length} />;
 }

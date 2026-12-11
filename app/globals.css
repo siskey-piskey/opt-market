@@ -200,6 +200,20 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
 .stub { background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 40px; text-align: center; margin-top: var(--space-4); }
 .info { max-width: 72ch; }
 
+/* ---------- pagination ---------- */
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-5); }
+.pager-pages { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.pager a, .pager-current {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 36px; height: 36px; padding: 0 var(--space-2);
+  border: 1px solid var(--border); border-radius: 6px;
+  background: #fff; color: var(--link); text-decoration: none; font-size: var(--fs-caption);
+}
+.pager a:hover { border-color: var(--accent); color: var(--accent-hover); }
+.pager-current { background: var(--link-soft); border-color: var(--link); color: var(--text); font-weight: var(--fw-semibold); }
+.pager-step { padding: 0 var(--space-3); }
+.pager-info { color: var(--muted); font-size: var(--fs-caption); }
+
 /* ---------- footer ---------- */
 .site-footer { background: var(--section); border-top: 1px solid var(--border); color: var(--muted); padding: var(--space-6) 0 var(--space-4); font-size: var(--fs-caption); }
 .footer-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); }
@@ -274,6 +288,7 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
   .order-form-actions .btn { min-height: 44px; }
   .btn-block { width: 100%; }
   .qty-btn { min-width: 44px; min-height: 44px; padding: 0 var(--space-2); }
+  .pager a, .pager-current { min-width: 44px; height: 44px; }
   .site-footer { padding: var(--space-5) 0 var(--space-4); }
   .footer-cols { grid-template-columns: 1fr; gap: var(--space-4); }
   .footer-col .btn { display: block; width: 100%; text-align: center; }
