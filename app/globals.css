@@ -128,22 +128,23 @@ p { margin: 0 0 var(--space-4); max-width: 72ch; }
 .cat-group { border-top: 1px solid var(--border); }
 .cat-group:first-of-type { border-top: none; }
 .cat-group > summary {
-  display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  display: flex; align-items: center; gap: var(--space-2);
   cursor: pointer; padding: var(--space-2) var(--space-1); font-weight: var(--fw-semibold); color: var(--link);
   list-style: none;
 }
 .cat-group > summary::-webkit-details-marker { display: none; }
-.cat-group > summary::after { content: "+"; color: var(--muted); font-weight: var(--fw-body); }
+.cat-group > summary::after { content: "+"; flex: 0 0 auto; color: var(--muted); font-weight: var(--fw-body); }
 .cat-group[open] > summary::after { content: "–"; }
 .cat-group ul { list-style: none; padding: 0 var(--space-1) var(--space-3) var(--space-3); }
 .cat-group ul li { margin: 0; }
 .cat-group ul a { display: block; padding: var(--space-1) 0; font-size: var(--fs-caption); color: var(--link); text-decoration: none; }
 .cat-group ul a:hover { color: var(--accent-hover); }
-.cat-group > summary a { color: inherit; text-decoration: none; }
+.cat-group > summary a { flex: 1 1 auto; min-width: 0; color: inherit; text-decoration: none; }
 .cat-group > summary a:hover { color: var(--link); }
 .cat-group > summary a.is-active, .cat-group ul a.is-active { color: var(--link); font-weight: var(--fw-semibold); }
 .count {
-  flex: 0 0 auto; background: var(--badge-bg); color: var(--badge-text);
+  flex: 0 0 44px; width: 44px; text-align: right;
+  background: var(--badge-bg); color: var(--badge-text);
   border-radius: 10px; padding: 2px var(--space-2); font-size: var(--fs-micro); font-weight: var(--fw-semibold);
 }
 
@@ -204,19 +205,35 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
 .cookie-banner p { margin: 0; max-width: 72ch; font-size: var(--fs-caption); color: var(--muted); }
 .cookie-banner-actions { display: flex; gap: var(--space-2); margin-left: auto; }
 
-/* ---------- mobile ---------- */
-@media (max-width: 640px) {
-  .header-inner { flex-wrap: wrap; min-height: 56px; padding: var(--space-2) 0; gap: var(--space-3); }
+/* ---------- header on mobile ---------- */
+@media (max-width: 768px) {
+  .header-inner {
+    display: grid; grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo max burger" "search search search";
+    align-items: center; gap: var(--space-2) var(--space-3);
+    padding: var(--space-2) 20px;
+  }
+  .logo { grid-area: logo; }
   .logo img { height: 32px; }
   .logo-tagline { display: none; }
   .nav { display: none; }
-  .header-contacts { display: none; }
-  .header-search { order: 3; flex-basis: 100%; max-width: none; margin-top: var(--space-1); }
-  .hamburger { display: inline-flex; }
+  .header-phone { display: none; }
+  .header-contacts { grid-area: max; justify-self: end; gap: var(--space-2); margin-left: 0; }
+  .header-contacts .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--space-4); }
+  .btn-max-prefix { display: none; }
+  .header-search { grid-area: search; flex: none; min-width: 0; max-width: none; }
+  .header-search input { min-height: 44px; font-size: var(--fs-text); }
+  .header-search button { width: 44px; height: 44px; }
+  .hamburger { grid-area: burger; display: inline-flex; width: 44px; height: 44px; margin-left: 0; font-size: 22px; }
   .mobile-panel { display: block; border-top: 1px solid var(--border); padding: var(--space-2) 0 var(--space-4); }
-  .mobile-links { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); margin-bottom: var(--space-2); }
-  .mobile-links a { color: var(--link); text-decoration: none; font-size: var(--fs-text); }
-  .mobile-panel .cat-group > summary { padding: var(--space-3) var(--space-1); }
+  .mobile-links { display: flex; flex-direction: column; gap: 0; padding: var(--space-1) 0; border-bottom: 1px solid var(--border); margin-bottom: var(--space-2); }
+  .mobile-links a { display: flex; align-items: center; min-height: 44px; color: var(--link); text-decoration: none; font-size: var(--fs-text); }
+  .mobile-panel .cat-group > summary { min-height: 44px; padding: var(--space-3) var(--space-1); }
+  .mobile-panel .cat-group ul a { display: flex; align-items: center; min-height: 40px; }
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 640px) {
   .page { flex-direction: column; padding-top: var(--space-4); }
   .sidebar { display: none; }
   .hero { padding: var(--space-5) 20px; }

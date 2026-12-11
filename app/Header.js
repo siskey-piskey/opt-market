@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { subSlug } from "./catalog/slugs";
 
 const BASE_PATH = "/opt-market";
@@ -64,6 +64,26 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
   const router = useRouter();
   const [q, setQ] = useState("");
 
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (e) => {
+      if (!e.target?.closest?.(".site-header")) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [current]);
+
   function onSearch(e) {
     e.preventDefault();
     const v = q.trim();
@@ -116,8 +136,14 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
             <a className="header-phone" href={phoneHref}>
               {phone}
             </a>
-            <a className="btn" href={maxLink} target="_blank" rel="noopener noreferrer">
-              Написать в Max
+            <a
+              className="btn"
+              href={maxLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Написать в Max"
+            >
+              <span className="btn-max-prefix">Написать в </span>Max
             </a>
           </div>
 
@@ -126,6 +152,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
             type="button"
             aria-label="Меню"
             aria-expanded={open}
+            aria-controls="mobile-panel"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? "✕" : "☰"}
@@ -133,7 +160,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
         </div>
 
         {open && (
-          <div className="mobile-panel">
+          <div className="mobile-panel" id="mobile-panel">
             <div className="container">
               <div className="mobile-links">
                 {MENU.map((m, i) => (
