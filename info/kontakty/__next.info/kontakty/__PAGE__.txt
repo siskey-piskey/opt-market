@@ -1,0 +1,27 @@
+2:"$Sreact.fragment"
+3:"/opt-market/_next/static/chunks/39uy2-kc5quv_.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+c:I[22016,["$3"],""]
+d:I[97367,["$3"],"OutletBoundary"]
+e:"$Sreact.suspense"
+11:"ViewportBoundary"
+12:I[97367,["$3"],"$11"]
+13:"MetadataBoundary"
+14:I[97367,["$3"],"$13"]
+15:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","article",null,{"className":"info","children":[["$","h1",null,{"children":"Контакты"}],["$","h2",null,{"children":"Телефон и email"}],["$","p",null,{"children":[["$","a",null,{"href":"tel:+79251766334","children":"+7 (925) 176-63-34"}],","," ",["$","a",null,{"href":"mailto:siskey@yandex.ru","children":"siskey@yandex.ru"}],"."]}],["$","h2",null,{"children":"Режим работы"}],["$","p",null,{"children":"Пн–Пт, 9:00–18:00."}],["$","h2",null,{"children":"Написать в Max"}],["$","p",null,{"children":"Удобнее в чат — кнопка «Написать в Max» в шапке и футере. На заявку отвечаем в течение рабочего дня."}],["$","h2",null,{"children":"Адрес"}],["$","p",null,{"children":"г. Москва."}],["$","p",null,{"children":["Смотрите также ",["$","$Lc",null,{"href":"/info/oplata","children":"«Оплату»"}]," и"," ",["$","$Lc",null,{"href":"/info/dostavka","children":"«Доставку»"}],"."]}]]}],null,["$","$Ld",null,{"children":["$","$e",null,{"name":"Next.MetadataOutlet","children":"$@f"}]}]]}],"p":"$@10","v":null,"s":"$8"}}]]
+9:[["children",{"s":"kontakty","h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@a","v":"$7","s":"$8"},"c":"$Qb"}]]
+1:[["children",{"s":"info","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L12",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L14",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$e",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Контакты — ОПТ-МАРКЕТ"}],["$","meta","1",{"name":"description","content":"Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email siskey@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня."}],["$","link","2",{"rel":"icon","href":"/opt-market/favicon.ico?favicon.2jm4zddec4e0-.ico","sizes":"32x32","type":"image/x-icon"}],["$","link","3",{"rel":"icon","href":"/opt-market/icon.png?icon.2dgxepcbl-i-n.png","sizes":"64x64","type":"image/png"}],["$","$L15","4",{}]]}]}],null]}],null]}],"p":"$@16","v":null,"s":"$8"}},"u":"$@17","b":"iac0oawR2jN05U41Ivs46"}
+f:null
+17:true
+8:300
+8:C
+a:"$undefined"
+6:"$undefined"
+16:"$undefined"
+10:"$undefined"

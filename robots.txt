@@ -1,6 +1,5 @@
-# [ДОМЕН — заполнит владелец]
 User-agent: *
 Allow: /
 Disallow: /search
 
-Sitemap: https://domain.example/opt-market/sitemap.xml
+Sitemap: https://siskey-piskey.github.io/opt-market/sitemap.xml
