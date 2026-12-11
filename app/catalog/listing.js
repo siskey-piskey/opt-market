@@ -9,8 +9,19 @@ export const PER_PAGE = 60;
 let pagesCache = null;
 
 function buildPages() {
+  const seen = new Set();
   const sections = groups.flatMap((g) =>
-    subSections(g).map((s) => ({ group: g, name: s.name, items: s.items }))
+    subSections(g)
+      .map((s) => ({
+        group: g,
+        name: s.name,
+        items: s.items.filter((p) => {
+          if (seen.has(p.id)) return false;
+          seen.add(p.id);
+          return true;
+        }),
+      }))
+      .filter((s) => s.items.length)
   );
   const pages = [];
   let current = [];
