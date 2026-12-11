@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fcatalog\u002F[group]","\u002Fcatalog\u002F[group]\u002F[sub]","\u002Fcatalog\u002Fpage\u002F[n]","\u002Fproduct\u002F[id]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

@@ -1,7 +1,7 @@
-:HL["/opt-market/_next/static/chunks/3a349fdbo50di.css","style"]
+:HL["/opt-market/_next/static/chunks/17hvgw9oto0qg.css","style"]
 :HL["/opt-market/img/logo-96.jpg","image"]
 4:[["children",{"s":"__PAGE__","h":160}]]
 3:[["children",{"s":{"n":"sub","t":"d","k":"uhod-za-volosami","s":[]},"h":96,"c":"$Q4"}]]
-2:[["children",{"s":{"n":"group","t":"d","k":"women","s":[]},"h":96,"c":"$Q3"}]]
+2:[["children",{"s":{"n":"group","t":"d","k":"women","s":["page"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"catalog","h":64,"c":"$Q2"}]]
-0:{"b":"scrASiQnX6L1VeBMENqYF","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"8zzBQqEuxfoIQngOG_pnY","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
