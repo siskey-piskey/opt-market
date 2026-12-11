@@ -3,20 +3,13 @@ import "./globals.css";
 import Header from "./Header";
 import CookieBanner from "./CookieBanner";
 import { groups, products, BASE_PATH } from "@/data/catalog";
+import { PHONE, PHONE_HREF, EMAIL, MAX_LINK, HOURS, INN, ADDRESS } from "./siteConfig";
 
 export const metadata = {
   title: "ОПТ-МАРКЕТ — оптовые поставки",
   description:
     "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.",
 };
-
-const PHONE = "+7 (925) 176-63-34";
-const PHONE_HREF = "tel:+79251766334";
-const MAX_LINK = "https://max.ru/u/f9LHodD0cOLaFFR7cGYvM0K2dA0pvaYF_7VTjhOlcws_hKCcPMqlh02MMuA";
-const HOURS = "Пн–Пт, 9:00–18:00";
-const EMAIL = "finarte@yandex.ru";
-const INN = "110380889978";
-const ADDRESS = "г. Москва";
 
 function buildNav() {
   const groupCount = {};

@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Контакты — ОПТ-МАРКЕТ",
   description:
-    "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email finarte@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня.",
+    "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email siskey@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня.",
 };
 
 export default function Page() {
@@ -14,7 +14,7 @@ export default function Page() {
       <h2>Телефон и email</h2>
       <p>
         <a href="tel:+79251766334">+7 (925) 176-63-34</a>,{" "}
-        <a href="mailto:finarte@yandex.ru">finarte@yandex.ru</a>.
+        <a href="mailto:siskey@yandex.ru">siskey@yandex.ru</a>.
       </p>
 
       <h2>Режим работы</h2>

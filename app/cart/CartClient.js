@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
+import { EMAIL as ORDER_EMAIL, MAX_LINK, WEB3FORMS_KEY } from "../siteConfig";
 
 const CART_KEY = "opt-market-cart";
 const ORDERS_KEY = "opt-orders";
@@ -24,6 +25,9 @@ export default function CartClient() {
   const [form, setForm] = useState({ name: "", phone: "", city: "", comment: "", agree: false });
   const [errors, setErrors] = useState({});
   const [orderNumber, setOrderNumber] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const [mailtoHref, setMailtoHref] = useState("");
 
   useEffect(() => {
     let cart = [];
@@ -70,7 +74,7 @@ export default function CartClient() {
     return errs;
   }
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault();
     const errs = validate();
     if (Object.keys(errs).length) {
@@ -88,20 +92,51 @@ export default function CartClient() {
     }
 
     const number = nextOrderNumber(orders);
-    const order = {
-      number,
-      date: new Date().toISOString(),
-      items,
-      total,
-      contact: {
-        name: form.name.trim(),
-        phone: form.phone.trim(),
-        city: form.city.trim(),
-        comment: form.comment.trim(),
-      },
+    const contact = {
+      name: form.name.trim(),
+      phone: form.phone.trim(),
+      city: form.city.trim(),
+      comment: form.comment.trim(),
     };
-
+    const order = { number, date: new Date().toISOString(), items, total, contact };
     localStorage.setItem(ORDERS_KEY, JSON.stringify([...orders, order]));
+
+    const lines = items.map((i) => `${i.name} — ${i.qty} шт. × ${fmt(i.price)} ₽`).join("\n");
+    const subject = `Заявка с сайта, корзина №${number}`;
+    const bodyText =
+      `Заявка ${number}\n\n${lines}\n\nИтого: ${fmt(total)} ₽\n\n` +
+      `Имя: ${contact.name}\nТелефон: ${contact.phone}\nГород: ${contact.city}\nКомментарий: ${contact.comment}`;
+    setMailtoHref(
+      `mailto:${ORDER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`
+    );
+
+    setSending(true);
+    setSendError("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject,
+          from_name: "ОПТ-МАРКЕТ",
+          "Имя": contact.name,
+          "Телефон": contact.phone,
+          "Город": contact.city,
+          "Комментарий": contact.comment,
+          "Заявка": lines,
+          "Итого": `${fmt(total)} ₽`,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!(res.ok && data && data.success)) {
+        throw new Error((data && data.message) || `HTTP ${res.status}`);
+      }
+    } catch (err) {
+      setSendError(err && err.message ? err.message : "сеть недоступна");
+    }
+    setSending(false);
+
     persist([]);
     setForm({ name: "", phone: "", city: "", comment: "", agree: false });
     setErrors({});
@@ -125,8 +160,26 @@ export default function CartClient() {
       <div>
         <h1>Заявка</h1>
         <div className="stub">
-          <p>Заявка №{orderNumber} отправлена, мы свяжемся с вами</p>
-          <Link className="btn" href="/catalog">Вернуться в каталог</Link>
+          <p>Заявка №{orderNumber} принята.</p>
+          {sendError ? (
+            <p style={{ color: "var(--danger)" }}>
+              Не удалось отправить автоматически ({sendError}). Заявка сохранена —
+              отправьте её вручную, чтобы мы точно её получили.
+            </p>
+          ) : (
+            <p>Мы свяжемся с вами в течение рабочего дня.</p>
+          )}
+          <div className="card-actions" style={{ justifyContent: "center", marginTop: 12 }}>
+            <a className="btn" href={MAX_LINK} target="_blank" rel="noopener noreferrer">
+              Отправить в Max
+            </a>
+            <a className="btn-outline" href={mailtoHref}>
+              Дублировать на почту
+            </a>
+          </div>
+          <p style={{ marginTop: 12 }}>
+            <Link href="/catalog">Вернуться в каталог</Link>
+          </p>
         </div>
       </div>
     );
@@ -138,7 +191,9 @@ export default function CartClient() {
         <h1>Корзина</h1>
         <div className="stub">
           <p>Корзина пуста</p>
-          <Link className="btn" href="/catalog">Перейти в каталог</Link>
+          <Link className="btn" href="/catalog">
+            Перейти в каталог
+          </Link>
         </div>
       </div>
     );
@@ -286,8 +341,8 @@ export default function CartClient() {
           {errors.agree && <span style={errStyle}>{errors.agree}</span>}
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-            <button type="submit" className="btn" style={{ marginTop: 16 }}>
-              Запросить счёт
+            <button type="submit" className="btn" style={{ marginTop: 16 }} disabled={sending}>
+              {sending ? "Отправка…" : "Запросить счёт"}
             </button>
             <button
               type="button"
@@ -304,7 +359,9 @@ export default function CartClient() {
         </form>
       )}
 
-      <Link className="btn-outline" href="/catalog">← Назад в каталог</Link>
+      <Link className="btn-outline" href="/catalog">
+        ← Назад в каталог
+      </Link>
     </div>
   );
 }
