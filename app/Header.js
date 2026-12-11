@@ -181,6 +181,12 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
 
       <div className="container page">
         {showSidebar && (
+          <details className="mobile-cats">
+            <summary>Категории</summary>
+            <CategoryNav nav={nav} current={current} />
+          </details>
+        )}
+        {showSidebar && (
           <aside className="sidebar">
             <div className="sidebar-title">Категории</div>
             <CategoryNav nav={nav} current={current} />

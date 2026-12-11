@@ -231,8 +231,7 @@ export default function CartClient() {
 
               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                 <button
-                  className="btn-outline"
-                  style={{ marginTop: 0, padding: "4px 14px" }}
+                  className="btn-outline qty-btn"
                   onClick={() => changeQty(i.id, -1)}
                   aria-label="Уменьшить количество"
                 >
@@ -240,8 +239,7 @@ export default function CartClient() {
                 </button>
                 <span style={{ minWidth: 48, textAlign: "center", fontWeight: 600 }}>{qty}</span>
                 <button
-                  className="btn-outline"
-                  style={{ marginTop: 0, padding: "4px 14px" }}
+                  className="btn-outline qty-btn"
                   onClick={() => changeQty(i.id, 1)}
                   aria-label="Увеличить количество"
                 >
@@ -285,7 +283,7 @@ export default function CartClient() {
       </div>
 
       {showForm && (
-        <form className="card" style={{ marginTop: 16 }} onSubmit={submit}>
+        <form className="card order-form" style={{ marginTop: 16 }} onSubmit={submit}>
           <h3>Запрос счёта</h3>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
@@ -340,8 +338,8 @@ export default function CartClient() {
           </label>
           {errors.agree && <span style={errStyle}>{errors.agree}</span>}
 
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
-            <button type="submit" className="btn" style={{ marginTop: 16 }} disabled={sending}>
+          <div className="order-form-actions">
+            <button type="submit" className="btn btn-block" style={{ marginTop: 16 }} disabled={sending}>
               {sending ? "Отправка…" : "Запросить счёт"}
             </button>
             <button

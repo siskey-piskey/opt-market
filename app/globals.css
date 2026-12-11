@@ -148,6 +148,12 @@ p { margin: 0 0 var(--space-4); max-width: 72ch; }
   border-radius: 10px; padding: 2px var(--space-2); font-size: var(--fs-micro); font-weight: var(--fw-semibold);
 }
 
+.mobile-cats {
+  display: none; width: 100%;
+  background: var(--section); border: 1px solid var(--border);
+  border-radius: 8px; padding: var(--space-3);
+}
+
 /* ---------- headings ---------- */
 h1 { font-size: var(--fs-h1); line-height: var(--lh-heading); font-weight: var(--fw-semibold); margin-bottom: var(--space-3); color: var(--text); overflow-wrap: anywhere; }
 h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); font-weight: var(--fw-semibold); margin: var(--space-5) 0 var(--space-3); color: var(--text); }
@@ -181,6 +187,16 @@ h2 { font-size: var(--fs-h2); line-height: var(--lh-heading); font-weight: var(-
 .price-note { color: var(--muted); font-size: var(--fs-caption); margin-top: var(--space-1); }
 table.product-info { border-collapse: collapse; margin-top: var(--space-4); }
 table.product-info td { border: 1px solid var(--border); padding: var(--space-2) var(--space-3); background: #fff; }
+.product-top { display: flex; gap: var(--space-6); flex-wrap: wrap; margin-top: var(--space-5); }
+.product-gallery { flex: 0 1 auto; min-width: 0; }
+.product-photo { display: block; width: 400px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; }
+.product-info-col { flex: 1 1 280px; min-width: 0; }
+.product-qty { display: flex; gap: var(--space-2); align-items: center; margin-top: var(--space-4); }
+.product-qty input { width: 90px; padding: 6px 8px; }
+.product-actions { display: flex; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
+.qty-btn { margin-top: 0; padding: 4px 14px; }
+.order-form-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
+.order-form-actions .btn { margin-top: 0; }
 .stub { background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 40px; text-align: center; margin-top: var(--space-4); }
 .info { max-width: 72ch; }
 
@@ -232,10 +248,44 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
   .mobile-panel .cat-group ul a { display: flex; align-items: center; min-height: 40px; }
 }
 
+/* ---------- mobile layout ---------- */
+@media (max-width: 768px) {
+  .page { flex-direction: column; gap: var(--space-4); padding-top: var(--space-4); }
+  .sidebar { display: none; }
+  .mobile-cats { display: block; }
+  .mobile-cats summary {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 44px; cursor: pointer; list-style: none;
+    font-size: var(--fs-micro); font-weight: var(--fw-semibold);
+    text-transform: uppercase; letter-spacing: .5px; color: var(--muted);
+  }
+  .mobile-cats summary::-webkit-details-marker { display: none; }
+  .mobile-cats summary::after { content: "+"; color: var(--muted); font-weight: var(--fw-body); }
+  .mobile-cats[open] summary::after { content: "–"; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .card-actions .btn, .card-actions .btn-outline {
+    flex: 1 1 0; min-width: 0; padding: 0 var(--space-2);
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  }
+  .product-top { gap: var(--space-4); margin-top: var(--space-4); }
+  .product-actions .btn { min-height: 44px; }
+  .product-batch { font-size: var(--fs-text); color: var(--text); }
+  .order-form-actions { flex-direction: column; align-items: stretch; }
+  .order-form-actions .btn { min-height: 44px; }
+  .btn-block { width: 100%; }
+  .qty-btn { min-width: 44px; min-height: 44px; padding: 0 var(--space-2); }
+}
+
+@media (max-width: 479px) {
+  .cards { grid-template-columns: 1fr; }
+  .stub { padding: var(--space-5) var(--space-4); }
+  .product-photo { width: 100%; }
+  .product-actions { flex-direction: column; align-items: stretch; }
+  .product-actions .btn { width: 100%; }
+}
+
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
-  .page { flex-direction: column; padding-top: var(--space-4); }
-  .sidebar { display: none; }
   .hero { padding: var(--space-5) 20px; }
   .footer-cols { grid-template-columns: 1fr; gap: var(--space-4); }
   .footer-bottom-links { margin-left: 0; }
