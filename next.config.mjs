@@ -3,7 +3,10 @@ const nextConfig = {
   output: "export",
   basePath: "/opt-market",
   images: {
-    unoptimized: true,
+    loader: "custom",
+    loaderFile: "./app/imageLoader.js",
+    deviceSizes: [400, 700],
+    imageSizes: [64, 128],
   },
 };
 

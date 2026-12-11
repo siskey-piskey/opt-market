@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -35,7 +36,13 @@ export default function ProductCard({ product, placeholder }) {
   return (
     <div className="card">
       <Link href={`/product/${p.id}`} className="card-img">
-        <img src={src} alt={p.name} width={230} height={180} loading="lazy" />
+        <Image
+          src={src}
+          alt={p.name}
+          width={700}
+          height={700}
+          sizes="(max-width: 479px) 100vw, (max-width: 768px) 50vw, 230px"
+        />
       </Link>
       <div className="cat">{p.category}</div>
       <h3>

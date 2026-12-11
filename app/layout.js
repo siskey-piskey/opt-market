@@ -42,7 +42,8 @@ export default function RootLayout({ children }) {
           phone={PHONE}
           phoneHref={PHONE_HREF}
           maxLink={MAX_LINK}
-          logoSrc={`${BASE_PATH}/img/logo.jpg`}
+          logoSrc={`${BASE_PATH}/img/logo-96.jpg`}
+          logoSrcSet={`${BASE_PATH}/img/logo-96.jpg 1x, ${BASE_PATH}/img/logo-192.jpg 2x`}
         >
           {children}
         </Header>
@@ -90,7 +91,7 @@ export default function RootLayout({ children }) {
             </div>
           </div>
           <div className="container footer-bottom">
-            <img className="footer-logo" src={`${BASE_PATH}/img/logo.jpg`} alt="ОПТ-МАРКЕТ" />
+            <img className="footer-logo" src={`${BASE_PATH}/img/logo-96.jpg`} alt="ОПТ-МАРКЕТ" />
             <span>© 2020–2027 ОПТ-МАРКЕТ. Оптовые поставки товаров. Все права защищены.</span>
             <span>ИНН {INN}</span>
             <span className="footer-bottom-links">

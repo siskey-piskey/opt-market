@@ -1,10 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// на CDN Сима-Лэнд доступны только 400 и 700 px — миниатюрам хватает 400
+const thumbSrc = (src) => src.replace(/\/(\d+)\.jpg(\?.*)?$/, "/400.jpg$2");
 
 export default function ProductClient({ product }) {
   const p = product;
@@ -62,12 +66,14 @@ export default function ProductClient({ product }) {
         {/* Галерея */}
         <div className="product-gallery">
           {gallery[photoIdx] && (
-            <img
+            <Image
               className="product-photo"
               src={gallery[photoIdx]}
               alt={p.name}
-              width={400}
-              height={400}
+              width={700}
+              height={700}
+              sizes="(max-width: 480px) 100vw, 400px"
+              priority
             />
           )}
           {gallery.length > 1 && (
@@ -75,11 +81,13 @@ export default function ProductClient({ product }) {
               {gallery.map((src, i) => (
                 <img
                   key={i}
-                  src={src}
+                  src={thumbSrc(src)}
                   alt=""
                   onClick={() => setPhotoIdx(i)}
                   width={64}
                   height={64}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     objectFit: "cover",
                     borderRadius: 6,

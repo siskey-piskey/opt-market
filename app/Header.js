@@ -57,7 +57,7 @@ function CategoryNav({ nav, current }) {
   );
 }
 
-export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, children }) {
+export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSrcSet, children }) {
   const path = usePathname() || "";
   const current = relativePath(path);
   const [open, setOpen] = useState(false);
@@ -99,7 +99,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, childr
       <header className="site-header">
         <div className="container header-inner">
           <Link href="/" className="logo" aria-label="ОПТ-МАРКЕТ">
-            <img src={logoSrc} alt="ОПТ-МАРКЕТ" />
+            <img src={logoSrc} srcSet={logoSrcSet} width={40} height={40} alt="ОПТ-МАРКЕТ" />
           </Link>
           <span className="logo-tagline">Оптовые поставки товаров для дилеров</span>
 
