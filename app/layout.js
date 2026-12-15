@@ -6,6 +6,7 @@ import { groups, products, BASE_PATH } from "@/data/catalog";
 import { PHONE, PHONE_HREF, EMAIL, MAX_LINK, HOURS, INN, ADDRESS } from "./siteConfig";
 
 export const metadata = {
+  metadataBase: new URL("https://siskey-piskey.github.io/opt-market"),
   title: "ОПТ-МАРКЕТ — оптовые поставки",
   description:
     "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.",

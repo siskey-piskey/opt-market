@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { groups } from "@/data/catalog";
 import seo from "@/data/seo.json";
+import categoryTexts from "@/data/seo-category-texts.json";
 import { Sections, subSections } from "../sections";
 
 export function generateStaticParams() {
@@ -10,10 +11,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { group } = await params;
   const found = groups.find((g) => g.slug === group);
+  const name = found ? found.name : "Каталог";
+  const full = `${name} оптом — каталог ОПТ-МАРКЕТ`;
   return {
-    title: `${found ? found.name : "Каталог"} — ОПТ-МАРКЕТ`,
+    title: full.length <= 60 ? full : `${name} оптом — ОПТ-МАРКЕТ`,
     description: seo.categories[group],
+    alternates: { canonical: `/catalog/${group}` },
   };
+}
+
+function TextBlock({ text }) {
+  if (!text) return null;
+  return (
+    <div style={{ marginTop: "var(--space-3)" }}>
+      {text.split("\n\n").map((paragraph, i) => (
+        <p key={i}>{paragraph}</p>
+      ))}
+    </div>
+  );
 }
 
 export default async function GroupPage({ params }) {
@@ -24,6 +39,7 @@ export default async function GroupPage({ params }) {
   return (
     <div>
       <h1>{found.name}</h1>
+      <TextBlock text={categoryTexts.categories[group]} />
       <Sections sections={subSections(found)} />
     </div>
   );

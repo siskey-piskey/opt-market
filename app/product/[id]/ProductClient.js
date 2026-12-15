@@ -69,7 +69,7 @@ export default function ProductClient({ product }) {
             <Image
               className="product-photo"
               src={gallery[photoIdx]}
-              alt={p.name}
+              alt={`${p.name} — ${p.category}`}
               width={700}
               height={700}
               sizes="(max-width: 480px) 100vw, 400px"

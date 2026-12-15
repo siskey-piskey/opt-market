@@ -10,8 +10,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { n } = await params;
   return {
-    title: `Каталог, страница ${n} — ОПТ-МАРКЕТ`,
+    title: `Каталог — страница ${n} | ОПТ-МАРКЕТ`,
     description: `Все товары ОПТ-МАРКЕТ по порядку, с ${n}-й страницы: хозтовары, товары для женщин, спорт, канцелярия, детские товары и подарки.`,
+    alternates: { canonical: `/catalog/page/${n}` },
   };
 }
 

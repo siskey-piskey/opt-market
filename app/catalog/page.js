@@ -4,6 +4,7 @@ export const metadata = {
   title: "Каталог — ОПТ-МАРКЕТ",
   description:
     "Каталог ОПТ-МАРКЕТ: хозтовары и товары для дома, товары для женщин, спорт и туризм, канцелярия, детские товары и подарки оптом.",
+  alternates: { canonical: "/catalog" },
 };
 
 export default function CatalogPage() {

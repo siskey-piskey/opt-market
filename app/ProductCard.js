@@ -38,7 +38,7 @@ export default function ProductCard({ product, placeholder }) {
       <Link href={`/product/${p.id}`} className="card-img">
         <Image
           src={src}
-          alt={p.name}
+          alt={`${p.name} — ${p.category}`}
           width={700}
           height={700}
           sizes="(max-width: 479px) 100vw, (max-width: 768px) 50vw, 230px"

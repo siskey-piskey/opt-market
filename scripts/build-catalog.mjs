@@ -182,3 +182,6 @@ for (const g of groups) console.log(`${g.name}: ${counts[g.slug]}`);
 console.log(`Пустых подкатегорий: ${emptySubs.length}`);
 if (emptySubs.length) console.log("Пустые: " + emptySubs.join(", "));
 console.log(`Записано: ${path.relative(ROOT, OUT_PATH)}`);
+
+// тексты и метатеги пересобираются вместе с каталогом: цены и остатки в текстах не протухают
+await import(new URL("./seo-generate.mjs", import.meta.url));
