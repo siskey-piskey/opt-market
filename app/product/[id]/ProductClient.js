@@ -10,7 +10,7 @@ const fmt = (n) =>
 // на CDN Сима-Лэнд доступны только 400 и 700 px — миниатюрам хватает 400
 const thumbSrc = (src) => src.replace(/\/(\d+)\.jpg(\?.*)?$/, "/400.jpg$2");
 
-export default function ProductClient({ product }) {
+export default function ProductClient({ product, seoText }) {
   const p = product;
 
   const [photoIdx, setPhotoIdx] = useState(0);
@@ -144,6 +144,14 @@ export default function ProductClient({ product }) {
           )}
         </div>
       </div>
+
+      {seoText && (
+        <div style={{ marginTop: "var(--space-6)" }}>
+          {seoText.split("\n\n").map((paragraph, i) => (
+            <p key={i}>{paragraph}</p>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

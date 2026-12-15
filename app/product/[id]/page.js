@@ -49,13 +49,14 @@ async function Resolved({ params }) {
   const resolved = await params;
   const product = getProduct(resolved && resolved.id);
   if (!product) return <ProductClient product={null} />;
+  const seo = seoProducts[product.id] || {};
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }}
       />
-      <ProductClient product={product} />
+      <ProductClient product={product} seoText={seo.text} />
     </>
   );
 }
