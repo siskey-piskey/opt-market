@@ -101,7 +101,9 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSr
           <Link href="/" className="logo" aria-label="ОПТ-МАРКЕТ">
             <img src={logoSrc} srcSet={logoSrcSet} width={40} height={40} alt="ОПТ-МАРКЕТ" />
           </Link>
-          <span className="logo-tagline">Оптовые поставки товаров для дилеров</span>
+          <span className="logo-tagline">
+            Оптовые поставки<span className="logo-tagline-tail"> товаров для дилеров</span>
+          </span>
 
           <nav className="nav">
             {MENU.map((m, i) => (
