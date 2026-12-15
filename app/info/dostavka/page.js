@@ -16,7 +16,7 @@ export default function Page() {
       <Banner compact tone="info" title={banners.info["dostavka"].title} subtitle={banners.info["dostavka"].subtitle} />
       <h1>Доставка</h1>
       <p>
-        Отправим заказ в любой регион России — от Москвы до Дальнего Востока.
+        Отправим заказ в любой регион России.
         Самовывоза нет: груз едет транспортной компанией.
       </p>
 
