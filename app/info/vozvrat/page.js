@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Возврат и обмен — ОПТ-МАРКЕТ",
   description:
     "Возврат и обмен оптового заказа в ОПТ-МАРКЕТ — по законодательству РФ и условиям оферты. Как оформить возврат и куда обратиться.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["vozvrat"].title} subtitle={banners.info["vozvrat"].subtitle} />
       <h1>Возврат и обмен</h1>
       <p>Возврат и обмен — по закону РФ и по договору (оферте).</p>
 

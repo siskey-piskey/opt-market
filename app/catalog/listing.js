@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import Link from "next/link";
 import { groups, products, PLACEHOLDER } from "@/data/catalog";
 import ProductCard from "../ProductCard";
+import Banner from "../Banner";
 import { subSections } from "./sections";
 
 export const PER_PAGE = 60;
@@ -91,6 +92,10 @@ export function CatalogListing({ pageNumber, pageCount }) {
   const sections = catalogPages()[pageNumber - 1] || [];
   return (
     <div>
+      <Banner
+        title="Каталог товаров — оптом"
+        subtitle={`${products.length} позиций в наличии: партии от нескольких штук, заявка без регистрации, доставка по России.`}
+      />
       <h1>Каталог</h1>
       <p>{products.length} товаров в наличии. Цены указаны за единицу товара.</p>
 

@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Оплата — ОПТ-МАРКЕТ",
   description:
     "Как оплатить заказ в ОПТ-МАРКЕТ: наличными, картой, СБП или по счёту для юрлиц и ИП. Отгрузка после оплаты, закрывающие документы.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["oplata"].title} subtitle={banners.info["oplata"].subtitle} />
       <h1>Оплата</h1>
       <p>
         Работаем с юрлицами и ИП, а также с магазинами, кафе и офисами. Оплату

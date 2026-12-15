@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Контакты — ОПТ-МАРКЕТ",
   description:
     "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email siskey@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["kontakty"].title} subtitle={banners.info["kontakty"].subtitle} />
       <h1>Контакты</h1>
 
       <h2>Телефон и email</h2>

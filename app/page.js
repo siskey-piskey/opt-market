@@ -1,15 +1,18 @@
-import Link from "next/link";
 import { products, PLACEHOLDER } from "@/data/catalog";
+import banners from "@/data/banners.json";
 import ProductCard from "./ProductCard";
+import Banner from "./Banner";
 
 export default function HomePage() {
   return (
     <div>
-      <section className="hero">
-        <h1>Хозтовары и товары для дома оптом — минимальные партии, отгрузка по заявке</h1>
-        <p>Минимальные партии и честные оптовые цены. Доставка по всей России — от Москвы до Дальнего Востока.</p>
-        <Link className="btn" href="/catalog">Перейти в каталог</Link>
-      </section>
+      <Banner
+        heading="h1"
+        tone="home"
+        title="Хозтовары и товары для дома оптом — минимальные партии, отгрузка по заявке"
+        subtitle={banners.home.subtitle}
+        action={banners.home.action}
+      />
 
       <p className="trust">Работаем с юрлицами и ИП. Оплата по счёту. Отправка по России.</p>
 

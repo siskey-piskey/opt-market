@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Права на контент — ОПТ-МАРКЕТ",
   description:
     "Права на контент сайта ОПТ-МАРКЕТ: тексты и фото принадлежат магазину, фото товаров предоставлены поставщиками. Условия использования.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["prava-na-kontent"].title} subtitle={banners.info["prava-na-kontent"].subtitle} />
       <h1>Права на контент</h1>
 
       <h2>Тексты и фото сайта</h2>

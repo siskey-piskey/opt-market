@@ -2,6 +2,7 @@
 import ProductClient from "./ProductClient";
 import { products, getProduct } from "@/data/catalog";
 import seoProducts from "@/data/seo-products.json";
+import { openGraph } from "../../seo";
 
 const SITE_URL = "https://siskey-piskey.github.io/opt-market";
 
@@ -16,10 +17,17 @@ export async function generateMetadata({ params }) {
     return { title: "Товар не найден — ОПТ-МАРКЕТ" };
   }
   const seo = seoProducts[product.id] || {};
+  const title = seo.title || `${product.name} оптом`;
+  const description = seo.description;
   return {
-    title: seo.title || `${product.name} оптом`,
-    description: seo.description,
+    title,
+    description,
     alternates: { canonical: `/product/${product.id}` },
+    openGraph: openGraph({
+      title,
+      description,
+      image: product.groups && product.groups[0],
+    }),
   };
 }
 

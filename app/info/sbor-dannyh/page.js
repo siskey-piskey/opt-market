@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Сбор данных — ОПТ-МАРКЕТ",
   description:
     "Что собирает сайт ОПТ-МАРКЕТ: данные форм заявки и корзины, локальное хранилище браузера. Кому и для чего передаются данные.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["sbor-dannyh"].title} subtitle={banners.info["sbor-dannyh"].subtitle} />
       <h1>Сбор данных</h1>
       <p>Что сайт собирает, зачем и с кем делится — коротко и по делу.</p>
 

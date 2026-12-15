@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { CatalogListing, catalogPages } from "../../listing";
+import { openGraph } from "../../../seo";
 
 export function generateStaticParams() {
   return catalogPages()
@@ -9,10 +10,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { n } = await params;
+  const title = `Каталог — страница ${n} | ОПТ-МАРКЕТ`;
+  const description = `Все товары ОПТ-МАРКЕТ по порядку, с ${n}-й страницы: хозтовары, товары для женщин, спорт, канцелярия, детские товары и подарки.`;
   return {
-    title: `Каталог — страница ${n} | ОПТ-МАРКЕТ`,
-    description: `Все товары ОПТ-МАРКЕТ по порядку, с ${n}-й страницы: хозтовары, товары для женщин, спорт, канцелярия, детские товары и подарки.`,
+    title,
+    description,
     alternates: { canonical: `/catalog/page/${n}` },
+    openGraph: openGraph({ title, description, image: "main" }),
   };
 }
 

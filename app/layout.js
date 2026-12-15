@@ -4,12 +4,21 @@ import Header from "./Header";
 import CookieBanner from "./CookieBanner";
 import { groups, products, BASE_PATH } from "@/data/catalog";
 import { PHONE, PHONE_HREF, EMAIL, MAX_LINK, HOURS, INN, ADDRESS } from "./siteConfig";
+import { openGraph } from "./seo";
+
+const SITE_TITLE = "ОПТ-МАРКЕТ — оптовые поставки";
+const SITE_DESCRIPTION =
+  "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.";
 
 export const metadata = {
   metadataBase: new URL("https://siskey-piskey.github.io/opt-market"),
-  title: "ОПТ-МАРКЕТ — оптовые поставки",
-  description:
-    "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: openGraph({
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    image: "main",
+  }),
   manifest: "/opt-market/site.webmanifest",
   icons: {
     icon: [
@@ -119,6 +128,12 @@ export default function RootLayout({ children }) {
               <Link href="/info/politika-konfidencialnosti">Политика</Link>
               <Link href="/info/kontakty">Контакты</Link>
             </span>
+          </div>
+          <div className="container footer-disclaimer">
+            Собственный инди-проект с использованием нейросетей, их агентов, и
+            многофункциональных ботов, а также инструментов разработки, подробности
+            по запросу. Вся информация несёт информационный характер. Не является
+            офертой.
           </div>
         </footer>
         <CookieBanner />

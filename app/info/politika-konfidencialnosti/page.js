@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Политика конфиденциальности — ОПТ-МАРКЕТ",
   description:
     "Как ОПТ-МАРКЕТ обрабатывает персональные данные по 152-ФЗ: что берём из формы заявки, зачем, сколько храним и как отозвать согласие.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["politika-konfidencialnosti"].title} subtitle={banners.info["politika-konfidencialnosti"].subtitle} />
       <h1>Политика конфиденциальности</h1>
       <p>
         Политика объясняет, какие данные о вас мы собираем на сайте и что с ними

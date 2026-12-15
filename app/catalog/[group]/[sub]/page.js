@@ -2,6 +2,9 @@ import { notFound } from "next/navigation";
 import { groups, PLACEHOLDER } from "@/data/catalog";
 import seo from "@/data/seo.json";
 import categoryTexts from "@/data/seo-category-texts.json";
+import banners from "@/data/banners.json";
+import { openGraph } from "../../../seo";
+import Banner from "../../../Banner";
 import ProductCard from "../../../ProductCard";
 import { byName, groupItems, subSections } from "../../sections";
 import { subSlug } from "../../slugs";
@@ -38,11 +41,14 @@ export async function generateMetadata({ params }) {
 
   const full = `${name} оптом — каталог ОПТ-МАРКЕТ`;
   const short = `${name} оптом — ОПТ-МАРКЕТ`;
+  const title = full.length <= 60 ? full : short;
+  const description = seo.subcategories[`${group}/${sub}`];
 
   return {
-    title: full.length <= 60 ? full : short,
-    description: seo.subcategories[`${group}/${sub}`],
+    title,
+    description,
     alternates: { canonical: `/catalog/${group}/${sub}` },
+    openGraph: openGraph({ title, description, image: group }),
   };
 }
 
@@ -66,8 +72,13 @@ export default async function SubcategoryPage({ params }) {
     .filter((p) => p.category === subcategory.name)
     .sort(byName);
 
+  const banner = banners.subcategories[`${group}/${sub}`];
+
   return (
     <div>
+      {banner && (
+        <Banner title={banner.title} subtitle={banner.subtitle} tone={group} />
+      )}
       <h1>{subcategory.name}</h1>
       <TextBlock text={categoryTexts.subcategories[`${group}/${sub}`]} />
       <div className="cards">

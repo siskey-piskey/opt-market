@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Доставка — ОПТ-МАРКЕТ",
   description:
     "Доставка оптовых заказов по России: Деловые Линии, СДЭК, Почта России, Яндекс.Доставка. Отгрузка со склада по заявке, страхование груза.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["dostavka"].title} subtitle={banners.info["dostavka"].subtitle} />
       <h1>Доставка</h1>
       <p>
         Отправим заказ в любой регион России — от Москвы до Дальнего Востока.

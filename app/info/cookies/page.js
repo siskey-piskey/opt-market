@@ -1,14 +1,19 @@
+import { openGraph } from "../../seo";
+import Banner from "../../Banner";
+import banners from "@/data/banners.json";
 import Link from "next/link";
 
-export const metadata = {
+const meta = {
   title: "Cookies — ОПТ-МАРКЕТ",
   description:
     "Какие cookie и localStorage использует ОПТ-МАРКЕТ: аналитики и рекламы нет, корзина и заявки хранятся в браузере, как очистить данные.",
 };
+export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
     <article className="info">
+      <Banner compact tone="info" title={banners.info["cookies"].title} subtitle={banners.info["cookies"].subtitle} />
       <h1>Cookies</h1>
       <p>Коротко: какие данные сайт хранит в вашем браузере, зачем и как их убрать.</p>
 
