@@ -36,8 +36,10 @@ export default function Banner({
       </svg>
 
       <div className="banner-inner">
-        <Heading className="banner-title">{title}</Heading>
-        {subtitle ? <p className="banner-subtitle">{subtitle}</p> : null}
+        <div className="banner-copy">
+          <Heading className="banner-title">{title}</Heading>
+          {subtitle ? <p className="banner-subtitle">{subtitle}</p> : null}
+        </div>
         {action ? (
           <Link className="banner-action" href={action.href}>
             {action.label}
