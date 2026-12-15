@@ -5,7 +5,7 @@
 //
 // Запуск: node scripts/build-catalog.mjs
 
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -13,6 +13,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ENV = path.join(ROOT, ".env.local");
 const GROUPS_PATH = path.join(ROOT, "data", "groups.json");
 const OUT_PATH = path.join(ROOT, "data", "catalog.json");
+// лёгкий справочник id -> фото для корзины (тянуть весь catalog.json в браузер нельзя)
+const CART_PHOTOS_PATH = path.join(ROOT, "public", "data", "cart-photos.json");
 const API = "https://www.sima-land.ru/api/v3";
 
 const SUPPLIER = "sup-1";
@@ -164,6 +166,11 @@ for (const g of groups) {
 const products = [...byId.values()];
 const out = { groups, products };
 writeFileSync(OUT_PATH, JSON.stringify(out, null, 2) + "\n", "utf8");
+
+const photos = {};
+for (const p of products) if (p.photo) photos[p.id] = p.photo;
+mkdirSync(path.dirname(CART_PHOTOS_PATH), { recursive: true });
+writeFileSync(CART_PHOTOS_PATH, JSON.stringify(photos) + "\n", "utf8");
 
 const counts = {};
 for (const g of groups) counts[g.slug] = 0;

@@ -6,6 +6,10 @@ import { EMAIL as ORDER_EMAIL, MAX_LINK, WEB3FORMS_KEY } from "../siteConfig";
 
 const CART_KEY = "opt-market-cart";
 const ORDERS_KEY = "opt-orders";
+const BASE_PATH = "/opt-market";
+const PLACEHOLDER = `${BASE_PATH}/img/placeholder.svg`;
+// на CDN Сима-Лэнд доступны только 400 и 700 px — миниатюре хватает 400
+const thumbSrc = (src) => src.replace(/\/(\d+)\.jpg(\?.*)?$/, "/400.jpg$2");
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -28,6 +32,20 @@ export default function CartClient() {
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState("");
   const [mailtoHref, setMailtoHref] = useState("");
+  const [photos, setPhotos] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`${BASE_PATH}/data/cart-photos.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((map) => {
+        if (alive && map && typeof map === "object") setPhotos(map);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     let cart = [];
@@ -222,10 +240,42 @@ export default function CartClient() {
                 justifyContent: "space-between",
               }}
             >
-              <div style={{ flex: 1, minWidth: 200 }}>
-                <h3>{i.name}</h3>
-                <div className="min">
-                  {fmt(i.price)} ₽ / {unit}
+              <div
+                style={{
+                  flex: 1,
+                  minWidth: 200,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                }}
+              >
+                <img
+                  src={photos && photos[i.id] ? thumbSrc(photos[i.id]) : PLACEHOLDER}
+                  alt={i.name}
+                  width={72}
+                  height={72}
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    if (!e.currentTarget.src.endsWith("placeholder.svg")) {
+                      e.currentTarget.src = PLACEHOLDER;
+                    }
+                  }}
+                  style={{
+                    flex: "0 0 auto",
+                    width: 72,
+                    height: 72,
+                    objectFit: "contain",
+                    borderRadius: 6,
+                    background: "#fff",
+                    border: "1px solid var(--border)",
+                  }}
+                />
+                <div style={{ minWidth: 0 }}>
+                  <h3>{i.name}</h3>
+                  <div className="min">
+                    {fmt(i.price)} ₽ / {unit}
+                  </div>
                 </div>
               </div>
 
