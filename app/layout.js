@@ -10,6 +10,25 @@ export const metadata = {
   title: "ОПТ-МАРКЕТ — оптовые поставки",
   description:
     "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.",
+  manifest: "/opt-market/site.webmanifest",
+  icons: {
+    icon: [
+      {
+        url: "/opt-market/favicon.ico",
+        sizes: "16x16 32x32 48x48",
+        type: "image/x-icon",
+      },
+      { url: "/opt-market/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/opt-market/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      {
+        url: "/opt-market/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 function buildNav() {
