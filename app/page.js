@@ -3,6 +3,10 @@ import banners from "@/data/banners.json";
 import ProductCard from "./ProductCard";
 import Banner from "./Banner";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 export default function HomePage() {
   return (
     <div>

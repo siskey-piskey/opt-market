@@ -8,7 +8,7 @@ const meta = {
   description:
     "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email siskey@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/kontakty" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

@@ -8,7 +8,7 @@ const meta = {
   description:
     "Как ОПТ-МАРКЕТ обрабатывает персональные данные по 152-ФЗ: что берём из формы заявки, зачем, сколько храним и как отозвать согласие.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/politika-konfidencialnosti" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

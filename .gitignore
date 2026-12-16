@@ -43,3 +43,6 @@ next-env.d.ts
 # working files (briefs, prompts)
 brief*.txt
 prompt*.txt
+
+# local agent tooling (Qwen Code settings, scratch)
+.qwen/

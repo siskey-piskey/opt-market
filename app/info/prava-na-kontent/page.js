@@ -8,7 +8,7 @@ const meta = {
   description:
     "Права на контент сайта ОПТ-МАРКЕТ: тексты и фото принадлежат магазину, фото товаров предоставлены поставщиками. Условия использования.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/prava-na-kontent" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

@@ -8,7 +8,7 @@ const meta = {
   description:
     "Возврат и обмен оптового заказа в ОПТ-МАРКЕТ — по законодательству РФ и условиям оферты. Как оформить возврат и куда обратиться.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/vozvrat" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

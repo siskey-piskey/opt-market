@@ -8,7 +8,7 @@ const meta = {
   description:
     "Условия продажи оптовых партий в ОПТ-МАРКЕТ: стороны договора, оформление заявки, цены, оплата по счёту, доставка и возврат.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/oferta" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

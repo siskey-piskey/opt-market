@@ -8,7 +8,7 @@ const meta = {
   description:
     "Что собирает сайт ОПТ-МАРКЕТ: данные форм заявки и корзины, локальное хранилище браузера. Кому и для чего передаются данные.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/sbor-dannyh" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

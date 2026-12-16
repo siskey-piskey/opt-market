@@ -8,7 +8,7 @@ const meta = {
   description:
     "Доставка оптовых заказов по России: Деловые Линии, СДЭК, Почта России, Яндекс.Доставка. Отгрузка со склада по заявке, страхование груза.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/dostavka" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

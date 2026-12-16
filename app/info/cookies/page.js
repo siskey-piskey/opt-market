@@ -8,7 +8,7 @@ const meta = {
   description:
     "Какие cookie и localStorage использует ОПТ-МАРКЕТ: аналитики и рекламы нет, корзина и заявки хранятся в браузере, как очистить данные.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/cookies" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (

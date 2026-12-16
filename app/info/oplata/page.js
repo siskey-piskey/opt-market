@@ -8,7 +8,7 @@ const meta = {
   description:
     "Как оплатить заказ в ОПТ-МАРКЕТ: наличными, картой, СБП или по счёту для юрлиц и ИП. Отгрузка после оплаты, закрывающие документы.",
 };
-export const metadata = { ...meta, openGraph: openGraph({ ...meta, image: "info" }) };
+export const metadata = { ...meta, alternates: { canonical: "/info/oplata" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
 export default function Page() {
   return (
