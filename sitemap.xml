@@ -22,12 +22,8 @@
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/kids/igrushki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/kids/igry</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/kids</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/sport/sport</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/sport/turizm</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/sport</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/biznes-suveniry</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/bloknoty-i-zapisnye-knizhki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/derzhateli-dlya-bumag-vizitok</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/ezhednevniki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/kalkulyatory</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/kanctovary</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -40,7 +36,6 @@
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/sterzhni</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/vizitnicy</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/aksessuary-dlya-volos</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/bizhuteriya</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/kosmetichki-i-organayzery</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/kraby-banany-zakolki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -49,7 +44,6 @@
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/nabory-aksessuarov-dlya-volos</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/nevidimki-zazhimy-i-shpilki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/obodki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/platki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/rezinki</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women/uhod-za-volosami</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/catalog/women</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
@@ -1026,4 +1020,8 @@
   <url><loc>https://siskey-piskey.github.io/opt-market/product/988299</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/product/988410</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://siskey-piskey.github.io/opt-market/product/988428</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/home/odnorazovaya-posuda-i-upakovka</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/stationery/kalendari</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://siskey-piskey.github.io/opt-market/catalog/kids/tvorchestvo</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
 </urlset>
+
