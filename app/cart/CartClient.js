@@ -234,6 +234,7 @@ export default function CartClient() {
               key={i.id}
               style={{
                 display: "flex",
+                flexDirection: "row",
                 flexWrap: "wrap",
                 gap: 16,
                 alignItems: "center",
@@ -264,6 +265,7 @@ export default function CartClient() {
                     flex: "0 0 auto",
                     width: 72,
                     height: 72,
+                    marginBottom: 0,
                     objectFit: "contain",
                     borderRadius: 6,
                     background: "#fff",
@@ -319,6 +321,7 @@ export default function CartClient() {
         style={{
           marginTop: 16,
           display: "flex",
+          flexDirection: "row",
           flexWrap: "wrap",
           gap: 16,
           alignItems: "center",
