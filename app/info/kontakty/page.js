@@ -6,7 +6,7 @@ import Link from "next/link";
 const meta = {
   title: "Контакты — ОПТ-МАРКЕТ",
   description:
-    "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, email siskey@yandex.ru, режим Пн–Пт 9:00–18:00, чат в Max. Ответ в течение рабочего дня.",
+    "Контакты ОПТ-МАРКЕТ: телефон +7 (925) 176-63-34, почта siskey@yandex.ru, режим работы Пн–Пт 9:00–18:00 и чат в Max. Отвечаем в течение рабочего дня, поможем с заказом.",
 };
 export const metadata = { ...meta, alternates: { canonical: "/info/kontakty" }, openGraph: openGraph({ ...meta, image: "info" }) };
 

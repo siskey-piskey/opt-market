@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { CatalogListing, catalogPages } from "../../listing";
-import { openGraph } from "../../../seo";
+import { openGraph, fitTitle } from "../../../seo";
 
 export function generateStaticParams() {
   return catalogPages()
@@ -10,8 +10,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { n } = await params;
-  const title = `Каталог — страница ${n} | ОПТ-МАРКЕТ`;
-  const description = `Все товары ОПТ-МАРКЕТ по порядку, с ${n}-й страницы: хозтовары, товары для женщин, спорт, канцелярия, детские товары и подарки.`;
+  const title = fitTitle([
+    `Каталог товаров оптом — страница ${n} — доставка по России — ОПТ-МАРКЕТ`,
+    `Каталог товаров оптом — страница ${n} — партии от 1 шт. — ОПТ-МАРКЕТ`,
+    `Каталог товаров оптом — страница ${n} — ОПТ-МАРКЕТ`,
+  ]);
+  const description = `Все товары ОПТ-МАРКЕТ по порядку, с ${n}-й страницы каталога: хозтовары, товары для женщин, канцелярия, детские товары и подарки. Цены за штуку, партии от 1 шт., доставка по России.`;
   return {
     title,
     description,

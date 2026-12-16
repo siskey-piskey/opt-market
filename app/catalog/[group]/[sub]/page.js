@@ -1,13 +1,21 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { groups, PLACEHOLDER } from "@/data/catalog";
 import seo from "@/data/seo.json";
 import categoryTexts from "@/data/seo-category-texts.json";
 import banners from "@/data/banners.json";
-import { openGraph } from "../../../seo";
+import { openGraph, breadcrumbLd, itemListLd, fitTitle, countWord } from "../../../seo";
 import Banner from "../../../Banner";
 import ProductCard from "../../../ProductCard";
 import { byName, groupItems, subSections } from "../../sections";
 import { subSlug } from "../../slugs";
+
+// перелинковка новых разделов на смежные (ТЗ SEO, п.4.2)
+const RELATED = {
+  "home/odnorazovaya-posuda-i-upakovka": ["home/hoztovary"],
+  "stationery/kalendari": ["gifts/magnity-i-znachki"],
+  "kids/tvorchestvo": ["kids/igrushki"],
+};
 
 // «Бизнес-сувениры» есть в двух группах — такому названию нужен различитель в title
 const NAME_COUNT = {};
@@ -39,9 +47,14 @@ export async function generateMetadata({ params }) {
       ? `${subcategory.name} (${found.name})`
       : subcategory.name;
 
-  const full = `${name} оптом — каталог ОПТ-МАРКЕТ`;
-  const short = `${name} оптом — ОПТ-МАРКЕТ`;
-  const title = full.length <= 60 ? full : short;
+  const count = groupItems(found).filter((p) => p.category === subcategory.name).length;
+  const title = fitTitle([
+    `${name} оптом — каталог ОПТ-МАРКЕТ: ${count} ${countWord(count)} с доставкой по России`,
+    `${name} оптом от 1 партии — каталог ОПТ-МАРКЕТ: ${count} ${countWord(count)} с доставкой по России`,
+    `${name} оптом — каталог ОПТ-МАРКЕТ: ${count} ${countWord(count)} в наличии`,
+    `${name} оптом — каталог ОПТ-МАРКЕТ: ${count} ${countWord(count)}`,
+    `${name} оптом — каталог ОПТ-МАРКЕТ`,
+  ]);
   const description = seo.subcategories[`${group}/${sub}`];
 
   return {
@@ -74,8 +87,46 @@ export default async function SubcategoryPage({ params }) {
 
   const banner = banners.subcategories[`${group}/${sub}`];
 
+  const siblings = found.subcategories
+    .filter((sc) => sc.name !== subcategory.name)
+    .map((sc) => ({
+      name: sc.name,
+      href: `/catalog/${group}/${subSlug(sc.name)}`,
+      count: groupItems(found).filter((p) => p.category === sc.name).length,
+    }))
+    .filter((r) => r.count > 0);
+
+  const related = [];
+  for (const extra of RELATED[`${group}/${sub}`] || []) {
+    const [g2, s2] = extra.split("/");
+    const g2obj = groups.find((x) => x.slug === g2);
+    const sc2 = g2obj && g2obj.subcategories.find((sc) => subSlug(sc.name) === s2);
+    if (sc2) related.push({ name: sc2.name, href: `/catalog/${g2}/${s2}` });
+  }
+  for (const s of siblings) {
+    if (related.length >= 2) break;
+    if (!related.some((r) => r.href === s.href)) related.push({ name: s.name, href: s.href });
+  }
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbLd([
+              { name: "Главная", path: "/" },
+              { name: "Каталог", path: "/catalog" },
+              { name: found.name, path: `/catalog/${group}` },
+              { name: subcategory.name, path: `/catalog/${group}/${sub}` },
+            ])
+          ),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd(items)) }}
+      />
       {banner && (
         <Banner title={banner.title} subtitle={banner.subtitle} tone={group} />
       )}
@@ -86,6 +137,17 @@ export default async function SubcategoryPage({ params }) {
           <ProductCard key={p.id} product={p} placeholder={PLACEHOLDER} />
         ))}
       </div>
+      {related.length > 0 && (
+        <p style={{ marginTop: "var(--space-4)" }}>
+          Смотрите также:{" "}
+          {related.map((r, i) => (
+            <span key={r.href}>
+              {i > 0 ? ", " : ""}
+              <Link href={r.href}>{r.name}</Link>
+            </span>
+          ))}
+        </p>
+      )}
     </div>
   );
 }

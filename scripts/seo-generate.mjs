@@ -24,8 +24,8 @@ const DESC_MIN = 150;
 const DESC_MAX = 200;
 const TEXT_MIN = 400;
 const TEXT_MAX = 700;
-const CAT_TEXT_MIN = 500;
-const CAT_TEXT_MAX = 800;
+const CAT_TEXT_MIN = 600;
+const CAT_TEXT_MAX = 900;
 
 const rub = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -65,11 +65,22 @@ function realStuff(value) {
   return String(value).trim();
 }
 
-// узнаваемое ядро названия: до первой запятой / скобки / тире
+// узнаваемое ядро названия: до первой запятой / скобки / тире, но НЕ внутри кавычек
 function coreName(name) {
   const full = String(name).trim();
-  const cut = full.split(/[,(\u2014]/)[0].replace(/\s+/g, " ").trim();
-  return cut.length >= 6 ? cut : full;
+  let depth = 0;
+  let cut = full.length;
+  for (let i = 0; i < full.length; i++) {
+    const ch = full[i];
+    if (ch === "«" || ch === "„") depth++;
+    else if (ch === "»" || ch === "“") depth = Math.max(0, depth - 1);
+    else if (depth === 0 && (ch === "," || ch === "(" || ch === "\u2014")) {
+      cut = i;
+      break;
+    }
+  }
+  const out = full.slice(0, cut).replace(/\s+/g, " ").trim();
+  return out.length >= 6 ? out : full;
 }
 
 // обрезка по границе слова без «висящих» кавычек и скобок
@@ -373,7 +384,7 @@ function afterPreposition(n) {
 // категории до сотен тысяч, подкатегории до десятков тысяч (с запасом на малые разделы)
 function stockFloorPhrase(stock, isCategory) {
   const sum = Number(stock) || 0;
-  if (sum <= 0) return `${num(sum)} шт.`;
+  if (sum <= 0) return `${num(sum)} шт`;
   let precision = isCategory ? 100000 : 10000;
   let value = 0;
   while (precision >= 1) {
@@ -381,8 +392,40 @@ function stockFloorPhrase(stock, isCategory) {
     if (value > 0) break;
     precision = Math.floor(precision / 10);
   }
-  if (value <= 0) return `${num(sum)} шт.`;
-  return `более ${num(value)} шт.`;
+  if (value <= 0) return `${num(sum)} шт`;
+  return `более ${num(value)} шт`;
+}
+
+// частые бренды раздела — для уникализации мета-описаний фактами
+function topBrands(items, n) {
+  const counts = new Map();
+  for (const p of items) {
+    if (!p.trademark) continue;
+    counts.set(p.trademark, (counts.get(p.trademark) || 0) + 1);
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n)
+    .map(([name]) => name);
+}
+
+// meta description раздела: 150–250 знаков, числа и один призыв (ТЗ SEO, п.1.2)
+function metaDescription(name, items, isCategory) {
+  const count = items.length;
+  const minBatch = Math.min(...items.map((p) => Number(p.minBatch) || 1));
+  const prices = items.map((p) => Number(p.price) || 0).filter((v) => v > 0);
+  const minPrice = prices.length ? Math.min(...prices) : 0;
+  const brands = topBrands(items, 2);
+
+  let s = `${isCategory ? "Категория" : "Подкатегория"} ${quoted(name)}: ${count} ${countTitle(
+    count
+  )} оптом, партия от ${num(minBatch)} шт.`;
+  if (minPrice) s += ` Цена от ${rub(minPrice)} ₽ за штуку.`;
+  if (brands.length) s += ` Среди брендов — ${brands.map(quoted).join(" и ")}.`;
+  s += " Счёт и отгрузка по заявке, доставка по России. Соберите заявку в корзине.";
+  if (s.length < 150) s += " Мелкий опт и повторные закупки без больших партий.";
+  if (s.length > 250) s = s.slice(0, 246).replace(/\s+\S*$/, "") + ".";
+  return s;
 }
 
 // ---------- сборка ----------
@@ -479,6 +522,25 @@ writeFileSync(
 writeFileSync(
   path.join(ROOT, "data", "seo-category-texts.json"),
   JSON.stringify(categoryTexts, null, 2) + "\n",
+  "utf8"
+);
+
+// meta description категорий и подкатегорий — data/seo.json (п.1.2 ТЗ)
+const seoMeta = { categories: {}, subcategories: {} };
+for (const g of groups) {
+  seoMeta.categories[g.slug] = metaDescription(g.name, itemsByGroup.get(g.slug) || [], true);
+}
+for (const g of groups) {
+  for (const sc of g.subcategories) {
+    const key = `${g.slug}/${subSlug(sc.name)}`;
+    const items = (itemsByGroup.get(g.slug) || []).filter((p) => p.category === sc.name);
+    if (!items.length) continue;
+    seoMeta.subcategories[key] = metaDescription(sc.name, items, false);
+  }
+}
+writeFileSync(
+  path.join(ROOT, "data", "seo.json"),
+  JSON.stringify(seoMeta, null, 2) + "\n",
   "utf8"
 );
 

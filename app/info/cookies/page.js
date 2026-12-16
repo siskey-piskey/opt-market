@@ -6,7 +6,7 @@ import Link from "next/link";
 const meta = {
   title: "Cookies — ОПТ-МАРКЕТ",
   description:
-    "Какие cookie и localStorage использует ОПТ-МАРКЕТ: аналитики и рекламы нет, корзина и заявки хранятся в браузере, как очистить данные.",
+    "Какие cookie и localStorage использует ОПТ-МАРКЕТ: аналитики и рекламы нет, корзина и заявки хранятся только в браузере. Как очистить данные и отключить cookie.",
 };
 export const metadata = { ...meta, alternates: { canonical: "/info/cookies" }, openGraph: openGraph({ ...meta, image: "info" }) };
 
