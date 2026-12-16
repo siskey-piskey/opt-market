@@ -207,7 +207,7 @@ export default function CartClient() {
     return (
       <div>
         <h1>Корзина</h1>
-        <div className="stub">
+        <div className="stub stub-left">
           <p>Корзина пуста</p>
           <Link className="btn" href="/catalog">
             Перейти в каталог

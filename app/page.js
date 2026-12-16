@@ -1,6 +1,6 @@
-import { products, PLACEHOLDER } from "@/data/catalog";
+import Link from "next/link";
 import banners from "@/data/banners.json";
-import ProductCard from "./ProductCard";
+import PopularProducts from "./PopularProducts";
 import Banner from "./Banner";
 
 export const metadata = {
@@ -40,11 +40,13 @@ export default function HomePage() {
       </p>
 
       <h2>Популярные позиции</h2>
-      <div className="cards">
-        {products.slice(0, 4).map((p) => (
-          <ProductCard key={p.id} product={p} placeholder={PLACEHOLDER} />
-        ))}
-      </div>
+      <PopularProducts />
+
+      <p style={{ marginTop: "var(--space-4)" }}>
+        <Link className="btn" href="/catalog">
+          Перейти в каталог
+        </Link>
+      </p>
     </div>
   );
 }

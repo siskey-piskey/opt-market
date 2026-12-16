@@ -252,7 +252,9 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
 .qty-btn { margin-top: 0; padding: 4px 14px; }
 .order-form-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; align-items: center; }
 .order-form-actions .btn { margin-top: 0; }
+.order-form { max-width: 50%; }
 .stub { background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 40px; text-align: center; margin-top: var(--space-4); }
+.stub-left { text-align: left; }
 .info { max-width: none; }
 .info > :not(.banner) { max-width: 72ch; }
 
@@ -347,6 +349,7 @@ table.product-info td { border: 1px solid var(--border); padding: var(--space-2)
   .product-batch { font-size: var(--fs-text); color: var(--text); }
   .order-form-actions { flex-direction: column; align-items: stretch; }
   .order-form-actions .btn { min-height: 44px; }
+  .order-form { max-width: 100%; }
   .btn-block { width: 100%; }
   .qty-btn { min-width: 44px; min-height: 44px; padding: 0 var(--space-2); }
   .pager a, .pager-current { min-width: 44px; height: 44px; }

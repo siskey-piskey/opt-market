@@ -3,13 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { subSlug } from "./catalog/slugs";
 
 const CART_KEY = "opt-market-cart";
 
 const fmt = (n) =>
   Number(n).toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function ProductCard({ product, placeholder }) {
+export default function ProductCard({ product, placeholder, showCatalogLink = false }) {
   const p = product;
   const [added, setAdded] = useState(false);
   const src = p.photo || placeholder;
@@ -59,6 +60,14 @@ export default function ProductCard({ product, placeholder }) {
         <Link className="btn-outline" href={`/product/${p.id}`}>
           Подробнее
         </Link>
+        {showCatalogLink && (
+          <Link
+            className="btn-outline"
+            href={`/catalog/${p.groups?.[0]}/${subSlug(p.category)}`}
+          >
+            Найти в каталоге
+          </Link>
+        )}
       </div>
       {added && <div className="card-added">Добавлено</div>}
     </div>

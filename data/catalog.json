@@ -10003,66 +10003,6 @@
       ]
     },
     {
-      "id": 8145103,
-      "simaId": 8145103,
-      "name": "Игла для насоса, 37×5 мм, сталь, инструкция для футбольных мячей в комплекте",
-      "category": "Бизнес-сувениры",
-      "price": 6,
-      "wholesalePrice": 4,
-      "minBatch": 10,
-      "minOrderQtyText": "10.00",
-      "description": "Позиция Сима-Лэнд, артикул 10855016.",
-      "photo": "https://goods-photos.static1-sima-land.com/items/8145103/0/700.jpg?v=1740556521",
-      "photos": [
-        "https://goods-photos.static1-sima-land.com/items/8145103/0/700.jpg?v=1740556521",
-        "https://goods-photos.static1-sima-land.com/items/8145103/1/700.jpg?v=1740556524",
-        "https://goods-photos.static1-sima-land.com/items/8145103/2/700.jpg?v=1740556528",
-        "https://goods-photos.static1-sima-land.com/items/8145103/3/700.jpg?v=1740556530",
-        "https://goods-photos.static1-sima-land.com/items/8145103/4/700.jpg?v=1740556532",
-        "https://goods-photos.static1-sima-land.com/items/8145103/5/700.jpg?v=1740556535",
-        "https://goods-photos.static1-sima-land.com/items/8145103/6/700.jpg?v=1740556537",
-        "https://goods-photos.static1-sima-land.com/items/8145103/7/700.jpg?v=1740556540"
-      ],
-      "country": "Китай",
-      "trademark": "MINSA",
-      "stuff": "Сталь",
-      "balance": 5853,
-      "supplier": "sup-1",
-      "groups": [
-        "gifts"
-      ]
-    },
-    {
-      "id": 8145102,
-      "simaId": 8145102,
-      "name": "Игла для насоса, 37×5 мм, сталь, инструкция для волейбольных мячей в комплекте",
-      "category": "Бизнес-сувениры",
-      "price": 6,
-      "wholesalePrice": 4,
-      "minBatch": 10,
-      "minOrderQtyText": "10.00",
-      "description": "Позиция Сима-Лэнд, артикул 10855015.",
-      "photo": "https://goods-photos.static1-sima-land.com/items/8145102/0/700.jpg?v=1740556494",
-      "photos": [
-        "https://goods-photos.static1-sima-land.com/items/8145102/0/700.jpg?v=1740556494",
-        "https://goods-photos.static1-sima-land.com/items/8145102/1/700.jpg?v=1740556499",
-        "https://goods-photos.static1-sima-land.com/items/8145102/2/700.jpg?v=1740556502",
-        "https://goods-photos.static1-sima-land.com/items/8145102/3/700.jpg?v=1740556505",
-        "https://goods-photos.static1-sima-land.com/items/8145102/4/700.jpg?v=1740556507",
-        "https://goods-photos.static1-sima-land.com/items/8145102/5/700.jpg?v=1740556510",
-        "https://goods-photos.static1-sima-land.com/items/8145102/6/700.jpg?v=1740556513",
-        "https://goods-photos.static1-sima-land.com/items/8145102/7/700.jpg?v=1740556516"
-      ],
-      "country": "Китай",
-      "trademark": "MINSA",
-      "stuff": "Сталь",
-      "balance": 6544,
-      "supplier": "sup-1",
-      "groups": [
-        "gifts"
-      ]
-    },
-    {
       "id": 2922272,
       "simaId": 2922272,
       "name": "Крышка для контейнера одноразовая «Юпласт», пластик, 13.8×10.2 см, прозрачная",
@@ -18739,7 +18679,7 @@
       "id": 457555,
       "simaId": 457555,
       "name": "Покер, набор для игры (карты 2 колоды, фишки 120 шт.), с номиналом, 57×40 см",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 1101,
       "wholesalePrice": 839,
       "minBatch": 1,
@@ -18757,7 +18697,7 @@
       "balance": 16,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -18796,7 +18736,7 @@
       "id": 5618592,
       "simaId": 5618592,
       "name": "Шахматы сувенирные «Восточные», h короля-8 см, h пешки-6.5 см, 36×36 см",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 9999,
       "wholesalePrice": 7499,
       "minBatch": 1,
@@ -18818,14 +18758,14 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
       "id": 175957,
       "simaId": 175957,
       "name": "Покер, набор в металлическом кейсе (2 колоды карт, фишки 200 шт. без номинала, 5 кубиков)",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 3300,
       "wholesalePrice": 2539,
       "minBatch": 1,
@@ -18845,14 +18785,14 @@
       "balance": 9,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
       "id": 8166796,
       "simaId": 8166796,
       "name": "Настольная игра «Мини боулинг», 30×11×6 см, манговое дерево, алюминий",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 546,
       "wholesalePrice": 390,
       "minBatch": 1,
@@ -18873,7 +18813,7 @@
       "balance": 15,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -18934,7 +18874,7 @@
       "id": 8166792,
       "simaId": 8166792,
       "name": "Кости игральные в шкатулке, 6.5×6.5×6 см, дерево шишам, латунь",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 659,
       "wholesalePrice": 495,
       "minBatch": 1,
@@ -18955,14 +18895,14 @@
       "balance": 1,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
       "id": 8166788,
       "simaId": 8166788,
       "name": "Настольная игра «Домино», 18.5×7.5×4 см, дерево шишам, латунь",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 2110,
       "wholesalePrice": 1587,
       "minBatch": 1,
@@ -18983,14 +18923,14 @@
       "balance": 21,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
       "id": 166427,
       "simaId": 166427,
       "name": "Покер в металлическом кейсе (2 колоды, фишки 100 шт. с номиналом, 5 кубиков), 20×20 см",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 2183,
       "wholesalePrice": 1679,
       "minBatch": 1,
@@ -19012,14 +18952,14 @@
       "balance": 12,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
       "id": 1068770,
       "simaId": 1068770,
       "name": "Настольная игра нарды «Герб России-Флаг», деревянные, малые, 40×40 см, с шашками",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 3023,
       "wholesalePrice": 2309,
       "minBatch": 1,
@@ -19040,7 +18980,7 @@
       "balance": 6,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -19120,7 +19060,7 @@
       "id": 3590704,
       "simaId": 3590704,
       "name": "Настольная игра 3в1 TAKE IT EASY «Бородино» шахматы, шашки, нарды, деревянные, 50×50 см",
-      "category": "Игры",
+      "category": "Бизнес-сувениры",
       "price": 6259,
       "wholesalePrice": 4799,
       "minBatch": 1,
@@ -19146,7 +19086,7 @@
       "balance": 3,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -19263,7 +19203,7 @@
       "id": 1217964,
       "simaId": 1217964,
       "name": "Кубики игральные, 1.6×1.6 см, набор 100 шт., чёрные",
-      "category": "Игрушки",
+      "category": "Бизнес-сувениры",
       "price": 6.5,
       "wholesalePrice": 4.9,
       "minBatch": 99,
@@ -19280,7 +19220,7 @@
       "balance": 99,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -19406,7 +19346,7 @@
       "id": 1913327,
       "simaId": 1913327,
       "name": "Кости игральные, деревянные, 100 шт., 1.6×1.6 см",
-      "category": "Игрушки",
+      "category": "Бизнес-сувениры",
       "price": 9.9,
       "wholesalePrice": 7.5,
       "minBatch": 100,
@@ -19423,7 +19363,7 @@
       "balance": 2400,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
@@ -19679,7 +19619,7 @@
       "id": 2309579,
       "simaId": 2309579,
       "name": "Кости игральные кубики, 3×3 см, фасовка 50 шт., деревянные",
-      "category": "Игрушки",
+      "category": "Бизнес-сувениры",
       "price": 25,
       "wholesalePrice": 19,
       "minBatch": 50,
@@ -19696,7 +19636,7 @@
       "balance": 950,
       "supplier": "sup-1",
       "groups": [
-        "kids"
+        "gifts"
       ]
     },
     {
