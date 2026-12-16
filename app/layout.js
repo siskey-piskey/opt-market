@@ -14,6 +14,7 @@ export const metadata = {
   metadataBase: new URL("https://siskey-piskey.github.io/opt-market"),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
+  verification: { yandex: "6bc4f50d8ebfdcfb" },
   openGraph: openGraph({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,

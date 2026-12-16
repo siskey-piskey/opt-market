@@ -237,7 +237,6 @@ export default function CartClient() {
                 flexWrap: "wrap",
                 gap: 16,
                 alignItems: "center",
-                justifyContent: "space-between",
               }}
             >
               <div
@@ -279,27 +278,36 @@ export default function CartClient() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                <button
-                  className="btn-outline qty-btn"
-                  onClick={() => changeQty(i.id, -1)}
-                  aria-label="Уменьшить количество"
-                >
-                  −
-                </button>
-                <span style={{ minWidth: 48, textAlign: "center", fontWeight: 600 }}>{qty}</span>
-                <button
-                  className="btn-outline qty-btn"
-                  onClick={() => changeQty(i.id, 1)}
-                  aria-label="Увеличить количество"
-                >
-                  +
-                </button>
-                <span style={{ color: "var(--muted)" }}>{unit}</span>
-              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 12,
+                  marginLeft: "auto",
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <button
+                    className="btn-outline qty-btn"
+                    onClick={() => changeQty(i.id, -1)}
+                    aria-label="Уменьшить количество"
+                  >
+                    −
+                  </button>
+                  <span style={{ minWidth: 48, textAlign: "center", fontWeight: 600 }}>{qty}</span>
+                  <button
+                    className="btn-outline qty-btn"
+                    onClick={() => changeQty(i.id, 1)}
+                    aria-label="Увеличить количество"
+                  >
+                    +
+                  </button>
+                  <span style={{ color: "var(--muted)" }}>{unit}</span>
+                </div>
 
-              <div className="price" style={{ minWidth: 120, textAlign: "right" }}>
-                {fmt(Number(i.price) * qty)} ₽
+                <div className="price" style={{ minWidth: 120, textAlign: "right" }}>
+                  {fmt(Number(i.price) * qty)} ₽
+                </div>
               </div>
             </div>
           );
