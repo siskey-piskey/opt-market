@@ -8,7 +8,7 @@ import { openGraph } from "./seo";
 
 const SITE_TITLE = "ОПТ-МАРКЕТ — оптовые поставки";
 const SITE_DESCRIPTION =
-  "Оптовые поставки более 900 позиций: дом, женщины, спорт, канцелярия, детские и подарки. Партии от нескольких штук, доставка по России.";
+  "Оптовые поставки товаров от 1 партии: дом, женщины, спорт, канцелярия, детские товары и подарки. Более 900 позиций, доставка по России.";
 
 export const metadata = {
   metadataBase: new URL("https://siskey-piskey.github.io/opt-market"),
@@ -121,7 +121,7 @@ export default function RootLayout({ children }) {
           </div>
           <div className="container footer-bottom">
             <img className="footer-logo" src={`${BASE_PATH}/img/logo-96.jpg`} alt="ОПТ-МАРКЕТ" />
-            <span>© 2020–2027 ОПТ-МАРКЕТ. Оптовые поставки товаров. Все права защищены.</span>
+            <span>© 2020–{new Date().getFullYear()} ОПТ-МАРКЕТ. Оптовые поставки товаров. Все права защищены.</span>
             <span>ИНН {INN}</span>
             <span className="footer-bottom-links">
               <Link href="/info/oferta">Оферта</Link>
@@ -129,10 +129,8 @@ export default function RootLayout({ children }) {
               <Link href="/info/kontakty">Контакты</Link>
             </span>
             <div className="footer-disclaimer">
-              Собственный инди-проект с использованием нейросетей, их агентов, и
-              многофункциональных ботов, а также инструментов разработки, подробности
-              по запросу. Вся информация несёт информационный характер. Не является
-              офертой.
+              Информация на сайте носит справочный характер и не является офертой.
+              Условия поставок фиксируются в подтверждении заявки и счёте.
             </div>
           </div>
         </footer>

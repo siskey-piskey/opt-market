@@ -7,6 +7,14 @@ import { subSections } from "./sections";
 
 export const PER_PAGE = 60;
 
+function positionsWord(n) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return "позиция";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "позиции";
+  return "позиций";
+}
+
 let pagesCache = null;
 
 function buildPages() {
@@ -96,8 +104,7 @@ export function CatalogListing({ pageNumber, pageCount }) {
         title="Каталог товаров — оптом"
         subtitle={`${products.length} позиций в наличии: партии от нескольких штук, заявка без регистрации, доставка по России.`}
       />
-      <h1>Каталог</h1>
-      <p>{products.length} товаров в наличии. Цены указаны за единицу товара.</p>
+      <h1>Каталог товаров оптом — {products.length} {positionsWord(products.length)} с доставкой по России</h1>
 
       {sections.map((s, i) => {
         const prev = sections[i - 1];
