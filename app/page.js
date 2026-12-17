@@ -43,7 +43,7 @@ export default function HomePage() {
       <PopularProducts />
 
       <p style={{ marginTop: "var(--space-4)" }}>
-        <Link className="btn" href="/catalog">
+        <Link className="btn btn-block" href="/catalog">
           Перейти в каталог
         </Link>
       </p>
