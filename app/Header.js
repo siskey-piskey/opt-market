@@ -157,7 +157,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSr
             aria-controls="mobile-panel"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? "✕" : "☰"}
+            {open ? "✕" : "Меню"}
           </button>
         </div>
 

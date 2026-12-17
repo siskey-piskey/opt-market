@@ -69,7 +69,14 @@ export default function ProductCard({ product, placeholder, showCatalogLink = fa
           </Link>
         )}
       </div>
-      {added && <div className="card-added">Добавлено</div>}
+      {added && (
+        <div className="card-added">
+          <span>Добавлено</span>
+          <Link className="btn" href="/cart">
+            Перейти в корзину
+          </Link>
+        </div>
+      )}
     </div>
   );
 }

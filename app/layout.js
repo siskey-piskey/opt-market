@@ -123,7 +123,7 @@ export default function RootLayout({ children }) {
           <div className="container footer-bottom">
             <img className="footer-logo" src={`${BASE_PATH}/img/logo-96.jpg`} alt="ОПТ-МАРКЕТ" />
             <span>© 2020–{new Date().getFullYear()} ОПТ-МАРКЕТ. Оптовые поставки товаров. Все права защищены.</span>
-            <span>ИНН {INN}</span>
+            <span className="footer-inn">ИНН {INN}</span>
             <span className="footer-bottom-links">
               <Link href="/info/oferta">Оферта</Link>
               <Link href="/info/politika-konfidencialnosti">Политика</Link>

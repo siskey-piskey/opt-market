@@ -418,7 +418,7 @@ export default function CartClient() {
         </form>
       )}
 
-      <Link className="btn-outline" href="/catalog">
+      <Link className="btn-outline" href="/catalog" style={{ marginTop: "var(--space-5)" }}>
         ← Назад в каталог
       </Link>
     </div>
