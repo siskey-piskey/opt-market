@@ -13,6 +13,7 @@ export default function HomePage() {
       <Banner
         heading="h1"
         tone="home"
+        href="/catalog"
         title="ОПТ-МАРКЕТ — оптовые поставки товаров от 1 партии"
         subtitle={banners.home.subtitle}
         action={banners.home.action}

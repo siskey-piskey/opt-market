@@ -72,6 +72,22 @@ export default function CartClient() {
     persist(next);
   }
 
+  function setQty(id, value) {
+    const digits = String(value).replace(/\D/g, "").slice(0, 6);
+    const next = items.map((i) =>
+      i.id === id ? { ...i, qty: digits === "" ? "" : Math.max(1, Number(digits)) } : i
+    );
+    setItems(next);
+    localStorage.setItem(CART_KEY, JSON.stringify(next));
+  }
+
+  function normalizeQty(id) {
+    const item = items.find((i) => i.id === id);
+    if (item && !Number(item.qty)) {
+      persist(items.map((i) => (i.id === id ? { ...i, qty: 1 } : i)));
+    }
+  }
+
   function clearCart() {
     persist([]);
     setShowForm(false);
@@ -226,7 +242,7 @@ export default function CartClient() {
 
       <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 16 }}>
         {items.map((i) => {
-          const qty = Number(i.qty);
+          const qty = Number(i.qty) || 0;
           const unit = i.unit || "шт.";
           return (
             <div
@@ -281,11 +297,11 @@ export default function CartClient() {
               </div>
 
               <div
+                className="cart-row-controls"
                 style={{
                   display: "flex",
                   alignItems: "center",
                   gap: 12,
-                  marginLeft: "auto",
                 }}
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -296,7 +312,15 @@ export default function CartClient() {
                   >
                     −
                   </button>
-                  <span style={{ minWidth: 48, textAlign: "center", fontWeight: 600 }}>{qty}</span>
+                  <input
+                    className="qty-input"
+                    type="text"
+                    inputMode="numeric"
+                    value={i.qty ?? ""}
+                    onChange={(e) => setQty(i.id, e.target.value)}
+                    onBlur={() => normalizeQty(i.id)}
+                    aria-label="Количество, шт."
+                  />
                   <button
                     className="btn-outline qty-btn"
                     onClick={() => changeQty(i.id, 1)}
@@ -379,7 +403,7 @@ export default function CartClient() {
             </label>
 
             <label>
-              Комментарий
+              Комментарий и ваш e-mail (по желанию)
               <textarea
                 style={{ ...fieldStyle, minHeight: 80 }}
                 value={form.comment}

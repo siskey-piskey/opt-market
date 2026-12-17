@@ -2,6 +2,8 @@ import Link from "next/link";
 
 // Горизонтальный баннер страницы: оформление (градиент + узор) декоративное,
 // текст — настоящий HTML. Высота задана aspect-ratio, чтобы не было CLS.
+// С пропом href баннер целиком становится ссылкой, а кнопка-действие остаётся
+// визуальным span (вложенные <a> недопустимы).
 export default function Banner({
   title,
   subtitle,
@@ -9,12 +11,13 @@ export default function Banner({
   heading = "p",
   action,
   compact = false,
+  href,
 }) {
   const Heading = heading;
-  return (
-    <section
-      className={`banner banner--${tone}${compact ? " banner--compact" : ""}`}
-    >
+  const className = `banner banner--${tone}${compact ? " banner--compact" : ""}`;
+
+  const inner = (
+    <>
       <svg
         className="banner-decor"
         viewBox="0 0 400 200"
@@ -40,12 +43,26 @@ export default function Banner({
           <Heading className="banner-title">{title}</Heading>
           {subtitle ? <p className="banner-subtitle">{subtitle}</p> : null}
         </div>
-        {action ? (
-          <Link className="banner-action" href={action.href}>
-            {action.label}
-          </Link>
-        ) : null}
+        {action
+          ? href
+            ? <span className="banner-action">{action.label}</span>
+            : (
+              <Link className="banner-action" href={action.href}>
+                {action.label}
+              </Link>
+            )
+          : null}
       </div>
-    </section>
+    </>
   );
+
+  if (href) {
+    return (
+      <Link className={className} href={href}>
+        {inner}
+      </Link>
+    );
+  }
+
+  return <section className={className}>{inner}</section>;
 }

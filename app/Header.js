@@ -10,7 +10,7 @@ const BASE_PATH = "/opt-market";
 const MENU = [
   { href: "/", label: "Главная" },
   { href: "/catalog", label: "Каталог" },
-  { href: "/cart", label: "Корзина" },
+  { href: "/cart", label: "Корзина", highlight: true },
 ];
 
 function relativePath(path) {
@@ -101,15 +101,16 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSr
           <Link href="/" className="logo" aria-label="ОПТ-МАРКЕТ">
             <img src={logoSrc} srcSet={logoSrcSet} width={40} height={40} alt="ОПТ-МАРКЕТ" />
           </Link>
-          <span className="logo-tagline">
+          <Link href="/" className="logo-tagline">
             Оптовые поставки<span className="logo-tagline-tail"> товаров для дилеров</span>
-          </span>
+          </Link>
 
           <nav className="nav">
             {MENU.map((m, i) => (
               <Link
                 key={i}
                 href={m.href}
+                className={m.highlight ? "nav-cart" : undefined}
                 aria-current={isActive(m.href) ? "page" : undefined}
               >
                 {m.label}
@@ -145,7 +146,7 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSr
               rel="noopener noreferrer"
               aria-label="Написать в Max"
             >
-              <span className="btn-max-prefix">Написать в </span>Max
+              Написать в Max
             </a>
           </div>
 
@@ -166,7 +167,12 @@ export default function Header({ nav, phone, phoneHref, maxLink, logoSrc, logoSr
             <div className="container">
               <div className="mobile-links">
                 {MENU.map((m, i) => (
-                  <Link key={i} href={m.href} onClick={() => setOpen(false)}>
+                  <Link
+                    key={i}
+                    href={m.href}
+                    className={m.highlight ? "nav-cart" : undefined}
+                    onClick={() => setOpen(false)}
+                  >
                     {m.label}
                   </Link>
                 ))}
